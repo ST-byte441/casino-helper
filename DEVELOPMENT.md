@@ -87,7 +87,7 @@ features/
     store.ts      # Persisted Zustand store (AsyncStorage) for table rules per game, roulette wheel/speed + baccarat Squeeze/Flip mode
 lib/
   types.ts        # Shared types
-  constants.ts    # Suits, values, chip denominations, default table rules
+  constants.ts    # Suits, values, chip denominations, default table rules, `CLEAR_COLOR` (the shared red of every game's Clear button; grey and dimmed when there is nothing to clear)
   updates.ts      # GitHub release version check utility
   bankroll.ts     # shownBalanceFor(profile, onTable): the balance every game screen shows, the settled balance less the stake on the table (null when infinite / no profile); each game supplies its stake (blackjack/baccarat `stakeOnTable` in their stores, roulette `totalStake`, craps `atRisk`)
   screenClass.ts  # Pure: size class (compact <360dp / regular / large >=600dp, by the shorter side) + orientation
