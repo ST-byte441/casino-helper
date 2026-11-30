@@ -5719,7 +5719,7 @@ exports[`phone portrait list (must not change) point 6 with pass + odds, place 8
           style={
             {
               "alignItems": "center",
-              "backgroundColor": "#2a2a3e",
+              "backgroundColor": "#a8443f",
               "borderRadius": 10,
               "justifyContent": "center",
               "marginVertical": 16,

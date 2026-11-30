@@ -1,6 +1,6 @@
 import { View, TouchableOpacity, StyleSheet } from 'react-native'
 import { Text } from '../../../components/Text'
-import { CHIP_DENOMINATIONS, TABLE_MINIMUM } from '../../../lib/constants'
+import { CHIP_DENOMINATIONS, CLEAR_COLOR, TABLE_MINIMUM } from '../../../lib/constants'
 import { sizedStyles, TableSize } from '../../../lib/tableSize'
 
 type Props = {
@@ -73,7 +73,7 @@ const base = StyleSheet.create({
   chipDisabled: { opacity: 0.3 },
   chipText: { fontWeight: '700', fontSize: 15, color: '#000' },
   clear: { flex: 1, paddingVertical: 12, backgroundColor: '#3a3a4e', borderRadius: 8, alignItems: 'center' },
-  clearActive: { backgroundColor: '#a8443f' },
+  clearActive: { backgroundColor: CLEAR_COLOR },
   clearDisabled: { opacity: 0.3 },
   clearText: { color: '#aaa', fontWeight: '600' },
   clearTextActive: { color: '#fff' },

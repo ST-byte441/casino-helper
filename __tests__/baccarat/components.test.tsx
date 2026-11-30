@@ -79,6 +79,21 @@ describe('BetPanel', () => {
     return { ...utils, onAdd, onMainChipChange, onSideChipChange }
   }
 
+  test('Clear Bets is a red button with white text while bets are down', () => {
+    const { StyleSheet } = require('react-native')
+    const onClear = jest.fn()
+    const { getByText } = render(
+      <BetPanel bets={{ player: 25 }} assistEnabled={false} mainChip={25} sideChip={5}
+        onMainChipChange={jest.fn()} onSideChipChange={jest.fn()} onAdd={jest.fn()} onClear={onClear} />
+    )
+    let btn: any = getByText('Clear Bets')
+    while (btn && btn.type !== 'View') btn = btn.parent
+    expect(StyleSheet.flatten(btn.props.style).backgroundColor).toBe('#a8443f')
+    expect(StyleSheet.flatten(getByText('Clear Bets').props.style).color).toBe('#fff')
+    fireEvent.press(getByText('Clear Bets'))
+    expect(onClear).toHaveBeenCalledTimes(1)
+  })
+
   test('main chips are $15 / $25 / $50 / $100 and side chips are $1 / $5 / $10 / $25', () => {
     const { getByTestId, onMainChipChange, onSideChipChange } = panel()
     for (const v of [15, 25, 50, 100]) getByTestId(`main-chip-${v}`)

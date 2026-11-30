@@ -2,7 +2,7 @@ import React from 'react'
 import { View, TouchableOpacity, StyleSheet } from 'react-native'
 import { Text } from '../../../components/Text'
 import { BaccaratBet, BetQuality } from '../../../lib/types'
-import { BACCARAT_CHIPS, BACCARAT_SIDE_CHIPS } from '../../../lib/constants'
+import { BACCARAT_CHIPS, BACCARAT_SIDE_CHIPS, CLEAR_COLOR } from '../../../lib/constants'
 import { getBaccaratBetQuality } from '../strategy'
 import { sizedStyles, TableSize } from '../../../lib/tableSize'
 
@@ -125,8 +125,8 @@ const base = StyleSheet.create({
   sideBtn: { borderStyle: 'dashed' },
   label: { color: '#fff', fontSize: 12, fontWeight: '600', textAlign: 'center' },
   amount: { color: '#FFD700', fontSize: 13, fontWeight: '700', marginTop: 4 },
-  clearBtn: { marginTop: 8, alignItems: 'center', padding: 8 },
-  clearText: { color: '#aaa', fontSize: 13 },
+  clearBtn: { marginTop: 8, alignItems: 'center', padding: 8, borderRadius: 8, backgroundColor: CLEAR_COLOR },
+  clearText: { color: '#fff', fontSize: 13, fontWeight: '600' },
 })
 
 // Chips grow 1.25x (not 1.5x) so a row of label + 4 chips fits the 340dp landscape panel: 40 + 4*58 + 4*8 + 24 = 328.

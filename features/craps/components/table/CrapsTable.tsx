@@ -12,6 +12,7 @@ import { useChipTable } from '../../../../components/chips/useChipTable'
 import { ActiveBet, BetQuality, BetType } from '../../../../lib/types'
 import { TableSize, sizedStyles } from '../../../../lib/tableSize'
 import { Orientation } from '../../../../lib/screenClass'
+import { CLEAR_COLOR } from '../../../../lib/constants'
 import { useProfileStore } from '../../../profile/store'
 import { formatMoney } from '../../../profile/format'
 import { getMaxLayOdds, getMaxOdds } from '../../engine'
@@ -297,7 +298,7 @@ export function CrapsTable({ size, orientation = 'landscape', onRoll, onStackMen
   // Clear: take down every bet allowed (contract bets keep their flat bet, lose their odds).
   const clearOff = !canClear || rolling !== null
   const clear = (
-    <TouchableOpacity testID="craps-clear" disabled={clearOff} style={[styles.clear, clearOff && styles.dimmed]}
+    <TouchableOpacity testID="craps-clear" disabled={clearOff} style={[styles.clear, clearOff ? styles.dimmed : styles.clearOn]}
       onPress={() => useCrapsStore.getState().clearTable()}>
       <Text style={styles.clearText}>Clear</Text>
     </TouchableOpacity>
@@ -432,6 +433,7 @@ function makeSheets(c: Record<TableSize, TableChrome>) {
     tray: { width: c.regular.trayW, flex: 1, paddingHorizontal: 0, borderRightWidth: 0 },
     clear: { minHeight: 36, width: c.regular.trayW - 10, borderRadius: 6, backgroundColor: '#2a2a3e',
       alignItems: 'center', justifyContent: 'center' },
+    clearOn: { backgroundColor: CLEAR_COLOR },
     clearText: { color: '#fff', fontWeight: '700', fontSize: 13 },
     below: { flex: 1 },
     reasonRow: { height: c.regular.reasonH, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12 },
