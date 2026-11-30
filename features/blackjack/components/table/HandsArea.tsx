@@ -11,10 +11,19 @@ type Props = {
   hands: CardType[][]
   activeHandIndex: number
   getHandStatus: (i: number) => 'bust' | 'stood' | undefined
+  /** Each hand's stake, shown as a chip badge by its label. */
+  stakes: number[]
+  /** While betting: the bet on the table and whether it was carried from the last hand; null otherwise. */
+  betting: { bet: number; carried: boolean } | null
+}
+
+function bettingNote(bet: number, carried: boolean): string | undefined {
+  if (bet === 0) return 'Tap a chip to bet'
+  return carried ? '· last bet' : undefined
 }
 
 /** The player's hands; scrolls to the active hand when it changes. */
-export function HandsArea({ size, wrap, hands, activeHandIndex, getHandStatus }: Props) {
+export function HandsArea({ size, wrap, hands, activeHandIndex, getHandStatus, stakes, betting }: Props) {
   const scrollRef = useRef<ScrollViewInstance>(null)
   const handOffsets = useRef<number[]>([])
   // A rotation remounts this area with no offsets measured yet, so the effect below scrolls to 0.
@@ -36,14 +45,30 @@ export function HandsArea({ size, wrap, hands, activeHandIndex, getHandStatus }:
         }
       }}
     >
-      <Hand
-        hand={hand}
-        label={hands.length > 1 ? `Hand ${i + 1}` : 'You'}
-        active={hands.length > 1 && i === activeHandIndex}
-        status={getHandStatus(i)}
-        showSoftTotal
-        size={size}
-      />
+      {betting ? (
+        <Hand
+          hand={[]}
+          label="You"
+          hideScore
+          placeholderCards={2}
+          stake={betting.bet}
+          stakeNote={bettingNote(betting.bet, betting.carried)}
+          size={size}
+        />
+      ) : (
+        <Hand
+          hand={hand}
+          label={hands.length > 1 ? `Hand ${i + 1}` : 'You'}
+          active={hands.length > 1 && i === activeHandIndex}
+          status={getHandStatus(i)}
+          showSoftTotal
+          size={size}
+          stake={stakes[i]}
+          // The first moment of the deal has no cards yet: keep the betting outlines, no "Score: 0".
+          placeholderCards={2}
+          hideScore={hand.length === 0}
+        />
+      )}
     </View>
   ))
 

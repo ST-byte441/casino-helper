@@ -706,6 +706,17 @@ describe('Clear', () => {
     expect(disabled(getByTestId('craps-clear'))).toBe(true)
   })
 
+  test('Clear is red when it can clear and grey when it cannot', async () => {
+    const { StyleSheet } = require('react-native')
+    seed({ bets: [bet('field', 5)] })
+    const on = await mount()
+    expect(StyleSheet.flatten(on.getByTestId('craps-clear').props.style).backgroundColor).toBe('#a8443f')
+    on.unmount()
+    seed({})
+    const off = await mount()
+    expect(StyleSheet.flatten(off.getByTestId('craps-clear').props.style).backgroundColor).toBe('#2a2a3e')
+  })
+
   test('disabled on an empty table', async () => {
     const { getByTestId } = await mount()
     expect(disabled(getByTestId('craps-clear'))).toBe(true)

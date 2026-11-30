@@ -91,6 +91,8 @@ export default function BlackjackScreen() {
       hands={store.playerHands}
       activeHandIndex={store.activeHandIndex}
       getHandStatus={getHandStatus}
+      stakes={store.handBets}
+      betting={store.phase === 'betting' ? { bet: store.bet, carried: store.betCarried } : null}
     />
   )
   const result = isResult && (

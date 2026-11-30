@@ -152,6 +152,21 @@ describe('BettingTable', () => {
     for (const a of [1, 5, 25, 100]) expect(getByTestId(`chip-${a}`)).toBeTruthy()
   })
 
+  test('Clear is red with chips down, and grey, dimmed and disabled with none', () => {
+    const box = (n: any) => { while (n && n.type !== 'View') n = n.parent; return n }
+    store().placeChip('red', 5)
+    const on = renderTable()
+    expect(StyleSheet.flatten(box(on.getByText('Clear')).props.style).backgroundColor).toBe('#a8443f')
+    expect(StyleSheet.flatten(box(on.getByText('Undo')).props.style).backgroundColor).toBe('#2a2a3e')
+    on.unmount()
+    useRouletteStore.setState({ bets: {} })
+    const off = renderTable()
+    const style = StyleSheet.flatten(box(off.getByText('Clear')).props.style)
+    expect(style.backgroundColor).toBe('#2a2a3e')
+    expect(style.opacity).toBe(0.4)
+    expect(box(off.getByText('Clear')).props.accessibilityState?.disabled).toBe(true)
+  })
+
   test('Undo and Clear call the store', () => {
     store().placeChip('red', 5)
     store().placeChip('red', 5)

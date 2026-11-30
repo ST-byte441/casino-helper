@@ -14,12 +14,14 @@ Get the latest APK from the [Releases page](../../releases/latest).
 - **Profile detail & stats** — tap a profile to set a picture (20 bundled avatars or your own photo), add money, and see bankroll and per-game stats (hands, win rate, net result; craps points made, seven-outs and longest roll). Stakes are capped by your balance. In every game the balance you see drops by each chip you put down and comes back when you take it off or win, like a casino machine; it flashes red when it drops and green when it rises
 - **Lobby header** — the Games tab shows the active profile's picture next to its name; tap either to open that profile's stats page
 - **How to play** — every table game has a short guide to its rules and payouts: "ⓘ How to play" on the blackjack, craps and roulette setup screens; in play, the ⓘ beside Assist (blackjack, craps) opens it as a tab next to "What Assist shows", roulette has an ⓘ beside its title and baccarat one left of Squeeze
+- **One Clear colour** — every game's Clear button is the same red while there's something to take back, and greys out when there isn't
 - **In-app update notifications** — prompted to download a newer version on launch if one is available
 
 ### Blackjack
 
 - **Configurable table rules** — payout (3:2 / 6:5), dealer soft 17 (H17/S17), double after split, re-split aces, surrender mode, deck count, and continuous shuffle (CSM). Split aces get one card each (re-split aces decides whether another ace can split again), a two-card 21 after a split pays 1:1, and early surrender lets you surrender before the dealer checks for blackjack
 - **Chip denominations** — $15 / $25 / $50 (standard Vegas table minimums)
+- **Bet on the table** — your bet stays down for the next hand, like chips left in the circle; each hand shows its bet as a small chip badge by its label, and a bet kept from the last hand is marked *last bet* until you add a chip or clear it. Clear turns red while there's a bet to take back and greys out at $0
 - **Vegas-style dealer play** — the dealer peeks for blackjack and ends the hand immediately on a natural (with early surrender, after you decide whether to surrender); if you bust (or are dealt a natural), the dealer only flips the hole card instead of drawing out
 - **Soft totals** — soft hands show both counts (e.g. `7/17`)
 - **Large screens** — on a Galaxy Fold's inner screen or a tablet, bigger cards and buttons with split hands side by side; in landscape the felt sits on the left and a control panel on the right

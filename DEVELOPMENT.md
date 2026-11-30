@@ -46,8 +46,8 @@ features/
   blackjack/
     engine.ts     # Pure TS: deck, scoring, rule checks, hand resolution
     strategy.ts   # Pure TS: basic strategy lookup table (early surrender: hard 5–7/12–17 vs A, 14–16 vs 10, before splits); getOptimalAction takes the AllowedMoves (double/split/surrender) and falls back correctly: unsplittable pairs play as totals, "double, else stand" for soft 18/19, otherwise hit. The store's `allowedMoves` (two cards, DAS after a split, affordability, no surrender after a split; split aces: no hit or double, split again only with resplitAces, otherwise they stand at once) drives Assist, `canDoubleNow()` (the Double button) and `doubleDown`
-    store.ts      # Session Zustand store. `peekPending`: with early surrender a dealer blackjack isn't settled at the deal; surrender loses half, any other move first settles it (settlePendingPeek). resolveHand(…, afterSplit) pays a split 21 1:1. `newHand` keeps the last original bet on the table (`carriedBet`: capped at the settled balance, 0 if under the $15 minimum); `abandonHand` resets it to 0
-    components/   # UI components (Card — sizes regular/medium/large, also used by baccarat; Hand, ActionButtons, BetControls, TableSetup, AssistInfo — the ⓘ pop-up beside Assist (TableHeader owns its open state))
+    store.ts      # Session Zustand store. `peekPending`: with early surrender a dealer blackjack isn't settled at the deal; surrender loses half, any other move first settles it (settlePendingPeek). resolveHand(…, afterSplit) pays a split 21 1:1. `newHand` keeps the last original bet on the table (`carriedBet`: capped at the settled balance, 0 if under the $15 minimum); `abandonHand` resets it to 0. `betCarried` is true while that carried bet is untouched (cleared by `placeBet`/`clearBet`/`abandonHand`); the table shows it as "· last bet"
+    components/   # UI components (Card — sizes regular/medium/large, also used by baccarat; Hand — optional `stake` chip badge, `stakeNote` and `placeholderCards` outlines (`CardPlaceholder`), used by the player's hands, not the dealer, ActionButtons, BetControls — Clear is a muted red (`#a8443f`) with a bet down; Deal spans the last two chip-row boxes (bet row = two flex:1 halves with the chip row gap), disabled and dimmed at $0, TableSetup, AssistInfo — the ⓘ pop-up beside Assist (TableHeader owns its open state))
       table/      # Screen pieces shared by every layout (TableHeader, DealerArea, HandsArea, ResultBanner, Controls, BalanceFooter)
   craps/
     engine.ts     # Pure TS: dice, phase helpers, bet validity, odds helpers, payout calc, roll resolution
@@ -87,7 +87,7 @@ features/
     store.ts      # Persisted Zustand store (AsyncStorage) for table rules per game, roulette wheel/speed + baccarat Squeeze/Flip mode
 lib/
   types.ts        # Shared types
-  constants.ts    # Suits, values, chip denominations, default table rules
+  constants.ts    # Suits, values, chip denominations, default table rules, `CLEAR_COLOR` (the shared red of every game's Clear button; grey and dimmed when there is nothing to clear)
   updates.ts      # GitHub release version check utility
   bankroll.ts     # shownBalanceFor(profile, onTable): the balance every game screen shows, the settled balance less the stake on the table (null when infinite / no profile); each game supplies its stake (blackjack/baccarat `stakeOnTable` in their stores, roulette `totalStake`, craps `atRisk`)
   screenClass.ts  # Pure: size class (compact <360dp / regular / large >=600dp, by the shorter side) + orientation

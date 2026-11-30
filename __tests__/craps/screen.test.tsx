@@ -227,6 +227,17 @@ describe('phone portrait list Clear', () => {
     expect(disabled(getByTestId('craps-clear'))).toBe(true)
   })
 
+  test('Clear is red when it can clear and grey when it cannot', () => {
+    const { StyleSheet } = require('react-native')
+    seedTable({ bets: [bet('field', 5)] })
+    const on = render(<CrapsScreen />)
+    expect(StyleSheet.flatten(on.getByTestId('craps-clear').props.style).backgroundColor).toBe('#a8443f')
+    on.unmount()
+    seedTable({})
+    const off = render(<CrapsScreen />)
+    expect(StyleSheet.flatten(off.getByTestId('craps-clear').props.style).backgroundColor).toBe('#2a2a3e')
+  })
+
   test('disabled on an empty table and while the dice roll', () => {
     seedTable({})
     const empty = render(<CrapsScreen />)

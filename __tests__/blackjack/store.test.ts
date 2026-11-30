@@ -965,4 +965,57 @@ describe('keep last bet', () => {
     act(() => { s().abandonHand() })
     expect(s().bet).toBe(0)
   })
+
+  test('a fresh store is not carried', () => {
+    expect(s().getInitialState().betCarried).toBe(false)
+  })
+
+  test('betCarried is set when newHand carries a bet', () => {
+    setProfile(1000)
+    playHand(25, winDeck)
+    act(() => { s().newHand() })
+    expect(s().betCarried).toBe(true)
+  })
+
+  test('placing a chip ends betCarried', () => {
+    setProfile(1000)
+    playHand(25, winDeck)
+    act(() => { s().newHand() })
+    act(() => { s().placeBet(15) })
+    expect(s().bet).toBe(40)
+    expect(s().betCarried).toBe(false)
+  })
+
+  test('clearing ends betCarried', () => {
+    setProfile(1000)
+    playHand(25, winDeck)
+    act(() => { s().newHand() })
+    act(() => { s().clearBet() })
+    expect(s().betCarried).toBe(false)
+  })
+
+  test('a clamped carry still counts as carried', () => {
+    setProfile(90)
+    playHand(50, loseDeck)
+    act(() => { s().newHand() })
+    expect(s().bet).toBe(40)
+    expect(s().betCarried).toBe(true)
+  })
+
+  test('no carry when the bet drops below the minimum', () => {
+    setProfile(60)
+    playHand(50, loseDeck)
+    act(() => { s().newHand() })
+    expect(s().bet).toBe(0)
+    expect(s().betCarried).toBe(false)
+  })
+
+  test('abandonHand clears betCarried', () => {
+    setProfile(1000)
+    playHand(25, winDeck)
+    act(() => { s().newHand() })
+    act(() => { s().abandonHand() })
+    expect(s().bet).toBe(0)
+    expect(s().betCarried).toBe(false)
+  })
 })

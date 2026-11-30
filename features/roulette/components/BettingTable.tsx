@@ -4,7 +4,7 @@ import { Text } from '../../../components/Text'
 import { GestureDetector } from 'react-native-gesture-handler'
 import Animated from 'react-native-reanimated'
 import { RouletteWheel } from '../../../lib/types'
-import { ROULETTE_CHIPS } from '../../../lib/constants'
+import { CLEAR_COLOR, ROULETTE_CHIPS } from '../../../lib/constants'
 import { CHIP_SIZE, ChipSource, Point } from '../../../components/chips/chips'
 import { ChipFace } from '../../../components/chips/ChipFace'
 import { ChipTray } from '../../../components/chips/ChipTray'
@@ -52,6 +52,7 @@ export function dragEndAction(args: {
 
 export function BettingTable({ wheel, orientation, onSpin }: Props) {
   const bets = useRouletteStore(s => s.bets)
+  const hasBets = Object.keys(bets).length > 0
   const marker = useRouletteStore(s => s.marker)
   const spinError = useRouletteStore(s => s.spinError)
   const reason = useRouletteStore(s => s.reason)
@@ -127,7 +128,11 @@ export function BettingTable({ wheel, orientation, onSpin }: Props) {
         <TouchableOpacity style={styles.ctrlBtn} onPress={undo}>
           <Text style={styles.ctrlText}>Undo</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.ctrlBtn} onPress={clearBets}>
+        <TouchableOpacity
+          style={[styles.ctrlBtn, hasBets ? styles.clearOn : styles.clearOff]}
+          disabled={!hasBets}
+          onPress={clearBets}
+        >
           <Text style={styles.ctrlText}>Clear</Text>
         </TouchableOpacity>
         <Text style={styles.total}>Bet ${totalStake(bets)}</Text>
@@ -161,6 +166,8 @@ const styles = StyleSheet.create({
   controls: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 8 },
   ctrlBtn: { paddingVertical: 10, paddingHorizontal: 14, borderRadius: 8, backgroundColor: '#2a2a3e' },
   ctrlText: { color: '#fff', fontWeight: '600' },
+  clearOn: { backgroundColor: CLEAR_COLOR },
+  clearOff: { opacity: 0.4 },
   total: { flex: 1, color: '#FFD700', fontWeight: '700', fontSize: 16, textAlign: 'center' },
   spinBtn: { paddingVertical: 10, paddingHorizontal: 22, borderRadius: 8, backgroundColor: '#FFD700' },
   spinBtnDisabled: { opacity: 0.4 },

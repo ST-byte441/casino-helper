@@ -32,6 +32,8 @@ type BlackjackState = {
   activeHandIndex: number
   dealerHand: Card[]
   bet: number
+  /** The bet was carried over from the last hand and hasn't been touched since (no chip, no Clear). */
+  betCarried: boolean
   handBets: number[]
   tableRules: TableRules
   phase: Phase
@@ -75,6 +77,7 @@ const initialState: BlackjackState = {
   activeHandIndex: 0,
   dealerHand: [],
   bet: 0,
+  betCarried: false,
   handBets: [],
   tableRules: DEFAULT_TABLE_RULES,
   phase: 'betting',
@@ -249,9 +252,9 @@ export const useBlackjackStore = create<Store>((set, get) => ({
     if (profile && profile.bankrollMode !== 'infinite') {
       if (get().bet + amount > profile.balance) return
     }
-    set(s => ({ bet: s.bet + amount }))
+    set(s => ({ bet: s.bet + amount, betCarried: false }))
   },
-  clearBet: () => set({ bet: 0 }),
+  clearBet: () => set({ bet: 0, betCarried: false }),
 
   canAffordExtra: () => {
     const { handBets, activeHandIndex } = get()
@@ -434,7 +437,8 @@ export const useBlackjackStore = create<Store>((set, get) => ({
     const ps = useProfileStore.getState()
     const profile = ps.profiles.find(p => p.id === ps.activeProfileId)
     const balance = profile && profile.bankrollMode !== 'infinite' ? profile.balance : null
-    set({ ...initialState, tableRules, deck, assistEnabled, bet: carriedBet(bet, balance) })
+    const carried = carriedBet(bet, balance)
+    set({ ...initialState, tableRules, deck, assistEnabled, bet: carried, betCarried: carried > 0 })
   },
 
   // Leaving the table: a hand in progress stands where it is and settles now,
@@ -444,6 +448,6 @@ export const useBlackjackStore = create<Store>((set, get) => ({
     while (pendingFinish) finishPendingSteps()
     if (get().phase === 'playing') settleRound(get, set, false)
     get().newHand()
-    set({ bet: 0 })
+    set({ bet: 0, betCarried: false })
   },
 }))

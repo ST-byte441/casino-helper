@@ -25,6 +25,7 @@ import { RollOverlay } from '../RollOverlay'
 import { AssistInfo } from '../AssistInfo'
 import { InfoButton } from '../../../../components/InfoSheet'
 import { BetType } from '../../../../lib/types'
+import { CLEAR_COLOR } from '../../../../lib/constants'
 
 type CrapsSnapshot = Pick<ReturnType<typeof useCrapsStore.getState>,
   'phase' | 'dice' | 'point' | 'bets' | 'lastRoll' | 'lastDelta'>
@@ -356,7 +357,7 @@ export function CrapsListView() {
           Balance: {balance}
         </FlashingBalance>
         <View style={styles.actions}>
-          <TouchableOpacity testID="craps-clear" disabled={clearOff} style={[styles.clear, clearOff && styles.clearOff]}
+          <TouchableOpacity testID="craps-clear" disabled={clearOff} style={[styles.clear, clearOff ? styles.clearOff : styles.clearOn]}
             onPress={() => useCrapsStore.getState().clearTable()}>
             <Text style={styles.clearText}>Clear</Text>
           </TouchableOpacity>
@@ -396,6 +397,7 @@ const styles = StyleSheet.create({
   actions: { flexDirection: 'row', alignItems: 'stretch', paddingLeft: 16 },
   clear: { marginVertical: 16, paddingHorizontal: 18, borderRadius: 10, backgroundColor: '#2a2a3e',
     alignItems: 'center', justifyContent: 'center' },
+  clearOn: { backgroundColor: CLEAR_COLOR },
   clearOff: { opacity: 0.4 },
   clearText: { color: '#fff', fontWeight: '700', fontSize: 15 },
   roll: { flex: 1, marginLeft: 10 },
