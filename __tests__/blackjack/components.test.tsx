@@ -150,3 +150,26 @@ describe('Hand stake badge and placeholder outlines', () => {
     expect(queryByTestId('card-placeholder')).toBeNull()
   })
 })
+
+describe('BetControls Clear', () => {
+  const clearButton = (screen: ReturnType<typeof render>) => hostViewAbove(screen.getByText('Clear'))
+
+  test('with a bet down, Clear is red with white text and clears', () => {
+    const onClearBet = jest.fn()
+    const screen = render(<BetControls {...betProps} bet={25} onClearBet={onClearBet} />)
+    expect(flat(clearButton(screen).props.style).backgroundColor).toBe('#c0392b')
+    expect(flat(screen.getByText('Clear').props.style).color).toBe('#fff')
+    fireEvent.press(screen.getByText('Clear'))
+    expect(onClearBet).toHaveBeenCalledTimes(1)
+  })
+
+  test('at $0, Clear is grey, dimmed and does nothing', () => {
+    const onClearBet = jest.fn()
+    const screen = render(<BetControls {...betProps} bet={0} onClearBet={onClearBet} />)
+    const style = flat(clearButton(screen).props.style)
+    expect(style.backgroundColor).toBe('#3a3a4e')
+    expect(style.opacity).toBe(0.3)
+    fireEvent.press(screen.getByText('Clear'))
+    expect(onClearBet).not.toHaveBeenCalled()
+  })
+})

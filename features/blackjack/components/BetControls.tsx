@@ -34,9 +34,14 @@ export function BetControls({ bet, balance, isInfinite, onPlaceBet, onClearBet, 
             </TouchableOpacity>
           )
         })}
-        <TouchableOpacity style={s.clear} onPress={onClearBet}>
+        {/* Red while there is a bet to take back; grey and dimmed at $0, like Deal. */}
+        <TouchableOpacity
+          style={[s.clear, bet > 0 ? s.clearActive : s.clearDisabled]}
+          disabled={bet <= 0}
+          onPress={onClearBet}
+        >
           <Text
-            style={s.clearText}
+            style={bet > 0 ? [s.clearText, s.clearTextActive] : s.clearText}
             // Large text in the narrow landscape panel: keep "Clear" on one line (phones unchanged).
             {...(size === 'large' ? { numberOfLines: 1, adjustsFontSizeToFit: true } : {})}
           >
@@ -65,7 +70,10 @@ const base = StyleSheet.create({
   chipDisabled: { opacity: 0.3 },
   chipText: { fontWeight: '700', fontSize: 15, color: '#000' },
   clear: { flex: 1, paddingVertical: 12, backgroundColor: '#3a3a4e', borderRadius: 8, alignItems: 'center' },
+  clearActive: { backgroundColor: '#c0392b' },
+  clearDisabled: { opacity: 0.3 },
   clearText: { color: '#aaa', fontWeight: '600' },
+  clearTextActive: { color: '#fff' },
   betRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   betLabel: { color: '#aaa', fontSize: 15 },
   betAmount: { color: '#fff', fontWeight: '700' },
