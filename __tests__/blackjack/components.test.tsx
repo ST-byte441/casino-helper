@@ -157,7 +157,7 @@ describe('BetControls Clear', () => {
   test('with a bet down, Clear is red with white text and clears', () => {
     const onClearBet = jest.fn()
     const screen = render(<BetControls {...betProps} bet={25} onClearBet={onClearBet} />)
-    expect(flat(clearButton(screen).props.style).backgroundColor).toBe('#c0392b')
+    expect(flat(clearButton(screen).props.style).backgroundColor).toBe('#b85c58')
     expect(flat(screen.getByText('Clear').props.style).color).toBe('#fff')
     fireEvent.press(screen.getByText('Clear'))
     expect(onClearBet).toHaveBeenCalledTimes(1)
@@ -171,5 +171,22 @@ describe('BetControls Clear', () => {
     expect(style.opacity).toBe(0.3)
     fireEvent.press(screen.getByText('Clear'))
     expect(onClearBet).not.toHaveBeenCalled()
+  })
+})
+
+describe('BetControls Deal lines up with the chip boxes', () => {
+  // Four equal boxes with gap g: two boxes plus the gap between them is exactly half the row less g/2,
+  // so a row of two flex:1 halves with the same gap puts Deal under the $50 and Clear boxes.
+  test.each(['regular', 'large'] as const)('%s: the bet row splits in two halves with the chip row gap', size => {
+    const screen = render(<BetControls {...betProps} size={size} />)
+    const chipsRow = hostViewAbove(hostViewAbove(screen.getByText('$15')))
+    expect(flat(chipsRow.props.style).flexDirection).toBe('row')
+    expect(flat(chipsRow.props.style).gap).toBeGreaterThan(0)
+    const deal = hostViewAbove(screen.getByText('Deal'))
+    const betRow = hostViewAbove(deal)
+    expect(flat(betRow.props.style).gap).toBe(flat(chipsRow.props.style).gap)
+    expect(betRow.props.children).toHaveLength(2)
+    expect(flat(deal.props.style).flex).toBe(1)
+    expect(flat(betRow.children[0].props.style).flex).toBe(1)
   })
 })
