@@ -101,3 +101,52 @@ describe('ActionButtons canHit', () => {
     expect(props.onHit).toHaveBeenCalled()
   })
 })
+
+describe('Hand stake badge and placeholder outlines', () => {
+  test('a hand with a stake shows a chip badge with the amount', () => {
+    const { getByTestId } = render(<Hand hand={[ACE]} label="You" stake={25} />)
+    expect(getByTestId('hand-stake')).toHaveTextContent('$25')
+  })
+
+  test('a stake of 0 shows no badge', () => {
+    const { queryByTestId } = render(<Hand hand={[ACE]} label="You" stake={0} />)
+    expect(queryByTestId('hand-stake')).toBeNull()
+  })
+
+  test('the stake note shows after the badge', () => {
+    const { getByText } = render(<Hand hand={[ACE]} label="You" stake={25} stakeNote="· last bet" />)
+    expect(getByText('· last bet')).toBeTruthy()
+  })
+
+  test('the stake note shows on its own when there is no badge', () => {
+    const { getByTestId, queryByTestId } = render(<Hand hand={[]} label="You" stake={0} stakeNote="Tap a chip to bet" />)
+    expect(getByTestId('hand-stake-note')).toHaveTextContent('Tap a chip to bet')
+    expect(queryByTestId('hand-stake')).toBeNull()
+  })
+
+  test('an empty hand with placeholderCards shows that many outlines', () => {
+    const { getAllByTestId } = render(<Hand hand={[]} label="You" placeholderCards={2} hideScore />)
+    expect(getAllByTestId('card-placeholder')).toHaveLength(2)
+  })
+
+  test('outlines are the size of a card at the same table size', () => {
+    const { getAllByTestId } = render(<Hand hand={[]} label="You" placeholderCards={2} hideScore size="large" />)
+    const style = flat(getAllByTestId('card-placeholder')[0].props.style)
+    expect(style.width).toBe(78)
+    expect(style.height).toBe(114)
+  })
+
+  test('a large stake badge scales its text', () => {
+    const regular = render(<Hand hand={[ACE]} label="You" stake={25} />)
+    expect(flat(regular.getByText('$25').props.style).fontSize).toBe(12)
+    const large = render(<Hand hand={[ACE]} label="You" stake={25} size="large" />)
+    expect(flat(large.getByText('$25').props.style).fontSize).toBe(16)
+  })
+
+  test('a hand without the new props renders no badge, note or outlines', () => {
+    const { queryByTestId } = render(<Hand hand={[]} label="Dealer" />)
+    expect(queryByTestId('hand-stake')).toBeNull()
+    expect(queryByTestId('hand-stake-note')).toBeNull()
+    expect(queryByTestId('card-placeholder')).toBeNull()
+  })
+})

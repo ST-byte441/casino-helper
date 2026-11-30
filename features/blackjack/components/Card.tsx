@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Animated, StyleSheet } from 'react-native'
+import { Animated, StyleSheet, View } from 'react-native'
 import { Text } from '../../../components/Text'
 import { Card as CardType } from '../../../lib/types'
 import { RED_SUITS } from '../../../lib/constants'
@@ -36,6 +36,14 @@ export function Card({ card, size = 'regular' }: Props) {
     </Animated.View>
   )
 }
+
+/** A dashed outline the size of a card, marking where a card will land. */
+export function CardPlaceholder({ size = 'regular' }: { size?: CardSize }) {
+  return <View testID="card-placeholder" style={[SHEETS[size].card, placeholder]} />
+}
+
+const placeholder = { backgroundColor: 'transparent', borderWidth: 1.5, borderStyle: 'dashed' as const,
+  borderColor: 'rgba(255,255,255,0.2)', elevation: 0, shadowOpacity: 0 }
 
 const base = StyleSheet.create({
   card: { width: 52, height: 76, backgroundColor: '#fff', borderRadius: 6, margin: 4,
