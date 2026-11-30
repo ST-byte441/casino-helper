@@ -346,6 +346,14 @@ describe('bet badge', () => {
     expect(screen.queryByTestId('card-placeholder')).toBeNull()
   })
 
+  test('at the start of the deal the outlines stay and no player score flashes', () => {
+    const screen = renderTable()
+    setPhase({ phase: 'dealing', bet: 25, handBets: [25], playerHands: [[]], dealerHand: [] })
+    expect(screen.getAllByTestId('card-placeholder')).toHaveLength(2)
+    // Only the dealer's empty hand shows a score line; the player's is hidden until a card lands.
+    expect(screen.getAllByText(/^Score:/)).toHaveLength(1)
+  })
+
   test('each split hand shows its own stake', () => {
     const screen = renderTable()
     setPhase({ ...SPLIT3, handBets: [50, 25, 25] })

@@ -64,6 +64,9 @@ export function HandsArea({ size, wrap, hands, activeHandIndex, getHandStatus, s
           showSoftTotal
           size={size}
           stake={stakes[i]}
+          // The first moment of the deal has no cards yet: keep the betting outlines, no "Score: 0".
+          placeholderCards={2}
+          hideScore={hand.length === 0}
         />
       )}
     </View>
