@@ -311,3 +311,50 @@ describe('How to play', () => {
     expect(screen.getByTestId('assist-info')).not.toHaveTextContent(/gold outline/i)
   })
 })
+
+describe('bet badge', () => {
+  const stakes = (screen: ReturnType<typeof render>) =>
+    screen.getAllByTestId('hand-stake').map(n => within(n).getByText(/^\$/).props.children.join(''))
+
+  test('betting with a carried bet shows $25 and "· last bet" next to You', () => {
+    const screen = renderTable()
+    setPhase({ bet: 25, betCarried: true })
+    expect(screen.getByTestId('hand-stake')).toHaveTextContent('$25')
+    screen.getByText('· last bet')
+    expect(screen.getAllByTestId('card-placeholder')).toHaveLength(2)
+  })
+
+  test('tapping a chip updates the badge and drops the note', () => {
+    const screen = renderTable()
+    setPhase({ bet: 25, betCarried: true })
+    fireEvent.press(screen.getByText('$15'))
+    expect(screen.getByTestId('hand-stake')).toHaveTextContent('$40')
+    expect(screen.queryByText('· last bet')).toBeNull()
+  })
+
+  test('betting at $0 shows "Tap a chip to bet" and no badge', () => {
+    const screen = renderTable()
+    setPhase({ bet: 0 })
+    screen.getByText('Tap a chip to bet')
+    expect(screen.queryByTestId('hand-stake')).toBeNull()
+  })
+
+  test('while dealing, the badge shows the bet', () => {
+    const screen = renderTable()
+    setPhase({ phase: 'dealing', bet: 25, handBets: [25], playerHands: [[c('8')]] })
+    expect(screen.getByTestId('hand-stake')).toHaveTextContent('$25')
+    expect(screen.queryByTestId('card-placeholder')).toBeNull()
+  })
+
+  test('each split hand shows its own stake', () => {
+    const screen = renderTable()
+    setPhase({ ...SPLIT3, handBets: [50, 25, 25] })
+    expect(stakes(screen)).toEqual(['$50', '$25', '$25'])
+  })
+
+  test('large landscape betting shows the badge on the felt', () => {
+    const screen = renderTable(LARGE_LANDSCAPE)
+    setPhase({ bet: 25 })
+    within(screen.getByTestId('bj-felt')).getByTestId('hand-stake')
+  })
+})
