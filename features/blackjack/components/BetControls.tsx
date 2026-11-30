@@ -73,7 +73,7 @@ const base = StyleSheet.create({
   chipDisabled: { opacity: 0.3 },
   chipText: { fontWeight: '700', fontSize: 15, color: '#000' },
   clear: { flex: 1, paddingVertical: 12, backgroundColor: '#3a3a4e', borderRadius: 8, alignItems: 'center' },
-  clearActive: { backgroundColor: '#b85c58' },
+  clearActive: { backgroundColor: '#a8443f' },
   clearDisabled: { opacity: 0.3 },
   clearText: { color: '#aaa', fontWeight: '600' },
   clearTextActive: { color: '#fff' },

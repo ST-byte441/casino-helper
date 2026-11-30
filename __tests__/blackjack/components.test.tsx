@@ -157,7 +157,7 @@ describe('BetControls Clear', () => {
   test('with a bet down, Clear is red with white text and clears', () => {
     const onClearBet = jest.fn()
     const screen = render(<BetControls {...betProps} bet={25} onClearBet={onClearBet} />)
-    expect(flat(clearButton(screen).props.style).backgroundColor).toBe('#b85c58')
+    expect(flat(clearButton(screen).props.style).backgroundColor).toBe('#a8443f')
     expect(flat(screen.getByText('Clear').props.style).color).toBe('#fff')
     fireEvent.press(screen.getByText('Clear'))
     expect(onClearBet).toHaveBeenCalledTimes(1)

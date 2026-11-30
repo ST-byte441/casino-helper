@@ -1729,7 +1729,7 @@ exports[`phone layout is pinned phone betting 1`] = `
         style={
           {
             "alignItems": "center",
-            "backgroundColor": "#b85c58",
+            "backgroundColor": "#a8443f",
             "borderRadius": 8,
             "flex": 1,
             "opacity": 0.3,
