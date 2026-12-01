@@ -153,3 +153,38 @@ describe('How to play', () => {
     expect(screen.getByTestId('how-to-play')).toHaveTextContent(/How to play roulette/)
   })
 })
+
+describe('session stats', () => {
+  const sessionText = (s: Screen) => [s.getByTestId('session-net-text').props.children].flat().join('')
+
+  test('the header shows the session net', () => {
+    expect(sessionText(startTable())).toBe('Session $0')
+  })
+
+  test('reopening starts a fresh session', () => {
+    const { useSessionStore } = require('../../features/session/store')
+    useSessionStore.getState().addHands('roulette', [{ result: 'win', delta: 50 }])
+    expect(sessionText(startTable())).toBe('Session $0')
+  })
+
+  test('the session updates only once the spin finishes', () => {
+    jest.useFakeTimers()
+    const screen = startTable()
+    act(() => useRouletteStore.setState({ bets: { red: 10 } }))
+    act(() => { useRouletteStore.getState().spin(() => 0) })
+    expect(sessionText(screen)).toBe('Session $0')
+    act(() => { jest.advanceTimersByTime(7000) })
+    const { formatSigned } = require('../../features/profile/format')
+    const net = useRouletteStore.getState().lastNet
+    expect(net).not.toBe(0)
+    expect(sessionText(screen)).toBe('Session ' + formatSigned(net))
+    jest.useRealTimers()
+  })
+
+  test('compact width keeps the full balance with the session net', () => {
+    mockWindow = { width: 320, height: 700, scale: 2, fontScale: 1 }
+    const screen = startTable()
+    expect([screen.getByTestId('balance').props.children].flat().join('')).toBe('$1,000')
+    expect(screen.getByTestId('session-net')).toBeTruthy()
+  })
+})

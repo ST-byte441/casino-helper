@@ -12,6 +12,8 @@ import { useRouter } from 'expo-router'
 import { useOrientationStore } from '../../lib/orientation'
 import { useRouletteStore } from '../../features/roulette/store'
 import { useProfileStore } from '../../features/profile/store'
+import { useSessionStore } from '../../features/session/store'
+import { SessionNet } from '../../components/SessionNet'
 import { usePreferencesStore } from '../../features/preferences/store'
 import { formatMoney } from '../../features/profile/format'
 import { RouletteSetup } from '../../features/roulette/components/RouletteSetup'
@@ -55,6 +57,9 @@ export default function RouletteScreen() {
     if (setupDone) useOrientationStore.getState().setRotationRequested(true)
   }, [setupDone])
 
+  // Opening the screen starts a new session (the setup step stays in it).
+  useEffect(() => { useSessionStore.getState().reset('roulette') }, [])
+
   // Leaving withdraws the rotation request, settles a spin in flight and starts the next visit fresh.
   useEffect(() => () => {
     useOrientationStore.getState().setRotationRequested(false)
@@ -80,9 +85,13 @@ export default function RouletteScreen() {
           <Text style={styles.pill}>{pill}</Text>
           <InfoButton testID="how-to-play-info" label="How to play" onPress={() => setHowOpen(true)} style={styles.info} />
         </View>
-        <FlashingBalance testID="balance" value={shown} color={isNegative ? NEGATIVE : BALANCE} style={styles.balance}>
-          {balance}
-        </FlashingBalance>
+        {/* Balance with this session's net under it, so the header gets no wider. */}
+        <View style={styles.money}>
+          <FlashingBalance testID="balance" value={shown} color={isNegative ? NEGATIVE : BALANCE} style={styles.balance}>
+            {balance}
+          </FlashingBalance>
+          <SessionNet game="roulette" style={styles.session} />
+        </View>
       </View>
 
       {phase === 'betting' && (
@@ -118,6 +127,8 @@ const styles = StyleSheet.create({
   titleGroup: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   info: { color: '#FFD700', fontSize: 16 },
   balance: { fontSize: 15, fontWeight: '700' },
+  money: { alignItems: 'flex-end' },
+  session: { fontSize: 11 },
   // Flex-bounded so the wheel's onLayout sizing grows and shrinks with rotation.
   wheelArea: { flex: 1, padding: 12 },
 })
