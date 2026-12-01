@@ -33,7 +33,25 @@ test('20 presets with unique ids, none is default', () => {
   const ids = PRESET_PICTURES.map(p => p.id)
   expect(new Set(ids).size).toBe(20)
   expect(ids).not.toContain('default')
-  expect(ids).toEqual([...ids].sort())
+})
+
+test('flat/minimalist presets come first, 3D ones last, each group alphabetical', () => {
+  const ids = PRESET_PICTURES.map(p => p.id)
+  const flat = ids.slice(0, 10)
+  const threeD = ids.slice(10)
+  expect(flat).toEqual([
+    'auburn-ace-with-gold-earring-6',
+    'coral-queen-of-hearts-avatar-1',
+    'dapper-casino-cat-avatar-4',
+    'five-pip-minimalist-die-icon-2',
+    'golden-lion-casino-avatar-2',
+    'minimalist-plain-red-poker-chip-1',
+    'playful-emerald-dragon-avatar-8',
+    'red-and-black-jester-avatar-7',
+    'silver-haired-casino-host-avatar-10',
+    'sly-fox-with-spade-collar-3',
+  ])
+  expect(threeD).toEqual([...threeD].sort())
 })
 
 test('pictureSource falls back to default', () => {
