@@ -19,6 +19,7 @@ import { Card as CardView } from '../../features/blackjack/components/Card'
 import BlackjackScreen from '../../app/blackjack'
 import { useBlackjackStore } from '../../features/blackjack/store'
 import { useProfileStore } from '../../features/profile/store'
+import { useSessionStore } from '../../features/session/store'
 import { emptyStats } from '../../features/profile/stats'
 import { Card } from '../../lib/types'
 
@@ -364,5 +365,36 @@ describe('bet badge', () => {
     const screen = renderTable(LARGE_LANDSCAPE)
     setPhase({ bet: 25 })
     within(screen.getByTestId('bj-felt')).getByTestId('hand-stake')
+  })
+})
+
+describe('session stats', () => {
+  const sessionText = (s: ReturnType<typeof render>) =>
+    [s.getByTestId('session-net-text').props.children].flat().join('')
+
+  test('the footer shows the session net', () => {
+    const screen = renderTable()
+    expect(sessionText(screen)).toBe('Session $0')
+  })
+
+  test('reopening starts a fresh session', () => {
+    act(() => useSessionStore.getState().addHands('blackjack', [{ result: 'win', delta: 50 }]))
+    const screen = renderTable()
+    expect(sessionText(screen)).toBe('Session $0')
+  })
+
+  test('leaving mid-hand does not carry into the next visit', () => {
+    const first = renderTable()
+    setPhase(PLAYING)
+    first.unmount()
+    expect(useSessionStore.getState().stats.blackjack.net).toBe(-25)
+    const second = renderTable()
+    expect(sessionText(second)).toBe('Session $0')
+  })
+
+  test('compact width keeps the full balance beside the session net', () => {
+    const screen = renderTable(COMPACT)
+    expect([screen.getByTestId('balance').props.children].flat().join('')).toBe('Balance: $1,000')
+    expect(screen.getByTestId('session-net')).toBeTruthy()
   })
 })

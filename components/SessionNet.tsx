@@ -17,11 +17,13 @@ type Props = {
   style?: StyleProp<TextStyle>
   /** Extra style for the touch area (e.g. alignment in a header). */
   containerStyle?: StyleProp<ViewStyle>
-  hitSlop?: number
 }
 
+// The line is small; hitSlop takes the touch area to 44dp without making the footer or header taller.
+const HIT_SLOP = { top: 14, bottom: 14, left: 10, right: 10 }
+
 /** "Session +$45": this sitting's net at a game. Tap for the session's W/L (or craps roll) stats. */
-export function SessionNet({ game, size = 'regular', hold = false, style, containerStyle, hitSlop }: Props) {
+export function SessionNet({ game, size = 'regular', hold = false, style, containerStyle }: Props) {
   const hasProfile = useProfileStore(s => s.profiles.some(p => p.id === s.activeProfileId))
   const stats = useSessionStore(s => s.stats)
   const [open, setOpen] = useState(false)
@@ -35,7 +37,7 @@ export function SessionNet({ game, size = 'regular', hold = false, style, contai
   return (
     <>
       <TouchableOpacity testID="session-net" accessibilityRole="button" accessibilityLabel="Session stats"
-        onPress={() => setOpen(true)} hitSlop={hitSlop} style={[s.touch, containerStyle]}>
+        onPress={() => setOpen(true)} hitSlop={HIT_SLOP} style={containerStyle}>
         <Text testID="session-net-text" style={[s.text, style, { color: net === 0 ? ZERO : signColor(net) }]}>
           Session {formatSigned(net)}
         </Text>
@@ -72,7 +74,6 @@ function crapsLines(r: CrapsRecord): string[] {
 const ZERO = '#aaa'
 
 const base = StyleSheet.create({
-  touch: { minHeight: 44, justifyContent: 'center' },
   text: { fontSize: 13, fontWeight: '700' },
 })
 

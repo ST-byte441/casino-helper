@@ -66,12 +66,16 @@ test('shown with an unlimited bankroll', () => {
   expect(render(<SessionNet game="baccarat" />).getByTestId('session-net')).toBeTruthy()
 })
 
-test('accessible as a button with a 44dp target', () => {
+test('accessible as a button with a 44dp target that does not grow the layout', () => {
   withProfile()
-  const { getByLabelText } = render(<SessionNet game="blackjack" />)
+  const { getByLabelText, getByTestId } = render(<SessionNet game="blackjack" />)
   const btn = getByLabelText('Session stats')
   expect(btn.props.accessibilityRole).toBe('button')
-  expect(StyleSheet.flatten(btn.props.style).minHeight).toBeGreaterThanOrEqual(44)
+  // The touch area reaches 44dp through hitSlop, so the footer/header it sits in keeps its height.
+  expect(StyleSheet.flatten(btn.props.style)?.minHeight).toBeUndefined()
+  const lineHeight = StyleSheet.flatten(getByTestId('session-net-text').props.style).fontSize * 1.3
+  const slop = btn.props.hitSlop
+  expect(lineHeight + slop.top + slop.bottom).toBeGreaterThanOrEqual(44)
 })
 
 test('hold keeps the last net', () => {
