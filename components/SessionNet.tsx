@@ -20,25 +20,29 @@ type Props = {
 }
 
 // The line is small; hitSlop takes the touch area to 44dp without making the footer or header taller.
-const HIT_SLOP = { top: 14, bottom: 14, left: 10, right: 10 }
+// 15 + 15 + an 11pt line (~14dp, the smallest size used, in the roulette/craps headers) = 44dp.
+const HIT_SLOP = { top: 15, bottom: 15, left: 10, right: 10 }
 
 /** "Session +$45": this sitting's net at a game. Tap for the session's W/L (or craps roll) stats. */
 export function SessionNet({ game, size = 'regular', hold = false, style, containerStyle }: Props) {
   const hasProfile = useProfileStore(s => s.profiles.some(p => p.id === s.activeProfileId))
   const stats = useSessionStore(s => s.stats)
   const [open, setOpen] = useState(false)
-  const shownNet = useRef(sessionNet(stats, game))
-  if (!hold) shownNet.current = sessionNet(stats, game)
+  // While held, the line and the sheet both show the record as it stood when the hold began. The store update
+  // and the caller's hold flag land in the same render (one press handler, batched), so nothing slips through.
+  const shown = useRef(stats)
+  if (!hold) shown.current = stats
   if (!hasProfile) return null
 
-  const net = shownNet.current
+  const net = sessionNet(shown.current, game)
   const s = SHEETS[size]
-  const lines = game === 'craps' ? crapsLines(stats.craps) : handLines(stats[game])
+  const lines = game === 'craps' ? crapsLines(shown.current.craps) : handLines(shown.current[game])
   return (
     <>
       <TouchableOpacity testID="session-net" accessibilityRole="button" accessibilityLabel="Session stats"
-        onPress={() => setOpen(true)} hitSlop={HIT_SLOP} style={containerStyle}>
-        <Text testID="session-net-text" style={[s.text, style, { color: net === 0 ? ZERO : signColor(net) }]}>
+        onPress={() => setOpen(true)} hitSlop={HIT_SLOP} style={[s.touch, containerStyle]}>
+        {/* On a narrow screen the session line shrinks before the balance beside it does. */}
+        <Text testID="session-net-text" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[s.text, style, { color: net === 0 ? ZERO : signColor(net) }]}>
           Session {formatSigned(net)}
         </Text>
       </TouchableOpacity>
@@ -74,6 +78,7 @@ function crapsLines(r: CrapsRecord): string[] {
 const ZERO = '#aaa'
 
 const base = StyleSheet.create({
+  touch: { flexShrink: 1 },
   text: { fontSize: 13, fontWeight: '700' },
 })
 

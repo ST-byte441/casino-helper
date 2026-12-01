@@ -61,7 +61,7 @@ const SHEETS = sizedStyles(base, {
 
 const barStyles = StyleSheet.create({
   footer: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  right: { alignItems: 'flex-end', flexShrink: 1 },
+  right: { alignItems: 'flex-end', flexShrink: 0, marginLeft: 8 },
 })
 
 // The panel already has the header's background; push the balance to the panel's bottom edge.

@@ -113,3 +113,32 @@ test('tap opens craps stats', () => {
   for (const line of ['Rolls: 5', 'Points made: 1', 'Seven-outs: 1', 'Longest roll: 4', 'Biggest win: $30',
     'Net: −$15']) expect(getByText(line)).toBeTruthy()
 })
+
+describe('final review fixes', () => {
+  test('hold also freezes the stats sheet, so a tap mid-roll does not give the roll away', () => {
+    withProfile()
+    const r = render(<SessionNet game="craps" hold />)
+    setSession({ craps: { rolls: 1, pointsMade: 0, sevenOuts: 0, longestRoll: 1, biggestWin: 5, net: 5 } })
+    r.rerender(<SessionNet game="craps" hold />)
+    fireEvent.press(r.getByTestId('session-net'))
+    expect(r.getByText('Rolls: 0')).toBeTruthy()
+    expect(r.getByText('Net: $0')).toBeTruthy()
+    expect(r.queryByText('Net: +$5')).toBeNull()
+  })
+
+  test('the session line yields to the balance on narrow screens: one line, shrinks to fit', () => {
+    withProfile()
+    const { getByTestId } = render(<SessionNet game="blackjack" />)
+    const text = getByTestId('session-net-text')
+    expect(text.props.numberOfLines).toBe(1)
+    expect(text.props.adjustsFontSizeToFit).toBe(true)
+    expect(StyleSheet.flatten(getByTestId('session-net').props.style).flexShrink).toBe(1)
+  })
+
+  test('the touch target reaches 44dp even at the 11pt header size', () => {
+    withProfile()
+    const { getByLabelText } = render(<SessionNet game="roulette" style={{ fontSize: 11 }} />)
+    const slop = getByLabelText('Session stats').props.hitSlop
+    expect(11 * 1.3 + slop.top + slop.bottom).toBeGreaterThanOrEqual(44)
+  })
+})

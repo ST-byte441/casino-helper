@@ -1006,10 +1006,10 @@ exports[`phone layout is pinned compact 320x700 playing 1`] = `
       focusable={true}
       hitSlop={
         {
-          "bottom": 14,
+          "bottom": 15,
           "left": 10,
           "right": 10,
-          "top": 14,
+          "top": 15,
         }
       }
       onClick={[Function]}
@@ -1021,13 +1021,17 @@ exports[`phone layout is pinned compact 320x700 playing 1`] = `
       onStartShouldSetResponder={[Function]}
       style={
         {
+          "flexShrink": 1,
           "opacity": 1,
         }
       }
       testID="session-net"
     >
       <Text
+        adjustsFontSizeToFit={true}
         maxFontSizeMultiplier={1.3}
+        minimumFontScale={0.7}
+        numberOfLines={1}
         style={
           [
             {
@@ -1050,7 +1054,8 @@ exports[`phone layout is pinned compact 320x700 playing 1`] = `
       style={
         {
           "alignItems": "flex-end",
-          "flexShrink": 1,
+          "flexShrink": 0,
+          "marginLeft": 8,
         }
       }
     >
@@ -1971,10 +1976,10 @@ exports[`phone layout is pinned phone betting 1`] = `
       focusable={true}
       hitSlop={
         {
-          "bottom": 14,
+          "bottom": 15,
           "left": 10,
           "right": 10,
-          "top": 14,
+          "top": 15,
         }
       }
       onClick={[Function]}
@@ -1986,13 +1991,17 @@ exports[`phone layout is pinned phone betting 1`] = `
       onStartShouldSetResponder={[Function]}
       style={
         {
+          "flexShrink": 1,
           "opacity": 1,
         }
       }
       testID="session-net"
     >
       <Text
+        adjustsFontSizeToFit={true}
         maxFontSizeMultiplier={1.3}
+        minimumFontScale={0.7}
+        numberOfLines={1}
         style={
           [
             {
@@ -2015,7 +2024,8 @@ exports[`phone layout is pinned phone betting 1`] = `
       style={
         {
           "alignItems": "flex-end",
-          "flexShrink": 1,
+          "flexShrink": 0,
+          "marginLeft": 8,
         }
       }
     >
@@ -2774,10 +2784,10 @@ exports[`phone layout is pinned phone dealer phase 1`] = `
       focusable={true}
       hitSlop={
         {
-          "bottom": 14,
+          "bottom": 15,
           "left": 10,
           "right": 10,
-          "top": 14,
+          "top": 15,
         }
       }
       onClick={[Function]}
@@ -2789,13 +2799,17 @@ exports[`phone layout is pinned phone dealer phase 1`] = `
       onStartShouldSetResponder={[Function]}
       style={
         {
+          "flexShrink": 1,
           "opacity": 1,
         }
       }
       testID="session-net"
     >
       <Text
+        adjustsFontSizeToFit={true}
         maxFontSizeMultiplier={1.3}
+        minimumFontScale={0.7}
+        numberOfLines={1}
         style={
           [
             {
@@ -2818,7 +2832,8 @@ exports[`phone layout is pinned phone dealer phase 1`] = `
       style={
         {
           "alignItems": "flex-end",
-          "flexShrink": 1,
+          "flexShrink": 0,
+          "marginLeft": 8,
         }
       }
     >
@@ -3847,10 +3862,10 @@ exports[`phone layout is pinned phone playing 1`] = `
       focusable={true}
       hitSlop={
         {
-          "bottom": 14,
+          "bottom": 15,
           "left": 10,
           "right": 10,
-          "top": 14,
+          "top": 15,
         }
       }
       onClick={[Function]}
@@ -3862,13 +3877,17 @@ exports[`phone layout is pinned phone playing 1`] = `
       onStartShouldSetResponder={[Function]}
       style={
         {
+          "flexShrink": 1,
           "opacity": 1,
         }
       }
       testID="session-net"
     >
       <Text
+        adjustsFontSizeToFit={true}
         maxFontSizeMultiplier={1.3}
+        minimumFontScale={0.7}
+        numberOfLines={1}
         style={
           [
             {
@@ -3891,7 +3910,8 @@ exports[`phone layout is pinned phone playing 1`] = `
       style={
         {
           "alignItems": "flex-end",
-          "flexShrink": 1,
+          "flexShrink": 0,
+          "marginLeft": 8,
         }
       }
     >
@@ -5360,10 +5380,10 @@ exports[`phone layout is pinned phone playing split 1`] = `
       focusable={true}
       hitSlop={
         {
-          "bottom": 14,
+          "bottom": 15,
           "left": 10,
           "right": 10,
-          "top": 14,
+          "top": 15,
         }
       }
       onClick={[Function]}
@@ -5375,13 +5395,17 @@ exports[`phone layout is pinned phone playing split 1`] = `
       onStartShouldSetResponder={[Function]}
       style={
         {
+          "flexShrink": 1,
           "opacity": 1,
         }
       }
       testID="session-net"
     >
       <Text
+        adjustsFontSizeToFit={true}
         maxFontSizeMultiplier={1.3}
+        minimumFontScale={0.7}
+        numberOfLines={1}
         style={
           [
             {
@@ -5404,7 +5428,8 @@ exports[`phone layout is pinned phone playing split 1`] = `
       style={
         {
           "alignItems": "flex-end",
-          "flexShrink": 1,
+          "flexShrink": 0,
+          "marginLeft": 8,
         }
       }
     >
@@ -6240,10 +6265,10 @@ exports[`phone layout is pinned phone result 1`] = `
       focusable={true}
       hitSlop={
         {
-          "bottom": 14,
+          "bottom": 15,
           "left": 10,
           "right": 10,
-          "top": 14,
+          "top": 15,
         }
       }
       onClick={[Function]}
@@ -6255,13 +6280,17 @@ exports[`phone layout is pinned phone result 1`] = `
       onStartShouldSetResponder={[Function]}
       style={
         {
+          "flexShrink": 1,
           "opacity": 1,
         }
       }
       testID="session-net"
     >
       <Text
+        adjustsFontSizeToFit={true}
         maxFontSizeMultiplier={1.3}
+        minimumFontScale={0.7}
+        numberOfLines={1}
         style={
           [
             {
@@ -6284,7 +6313,8 @@ exports[`phone layout is pinned phone result 1`] = `
       style={
         {
           "alignItems": "flex-end",
-          "flexShrink": 1,
+          "flexShrink": 0,
+          "marginLeft": 8,
         }
       }
     >

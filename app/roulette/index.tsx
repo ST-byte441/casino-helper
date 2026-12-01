@@ -85,7 +85,7 @@ export default function RouletteScreen() {
           <Text style={styles.pill}>{pill}</Text>
           <InfoButton testID="how-to-play-info" label="How to play" onPress={() => setHowOpen(true)} style={styles.info} />
         </View>
-        {/* Balance with this session's net under it, so the header gets no wider. */}
+        {/* Balance with this session's net under it; the net shrinks to fit rather than widening the column. */}
         <View style={styles.money}>
           <FlashingBalance testID="balance" value={shown} color={isNegative ? NEGATIVE : BALANCE} style={styles.balance}>
             {balance}
@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
   titleGroup: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   info: { color: '#FFD700', fontSize: 16 },
   balance: { fontSize: 15, fontWeight: '700' },
-  money: { alignItems: 'flex-end' },
+  money: { alignItems: 'flex-end', flexShrink: 1, maxWidth: '35%' },
   session: { fontSize: 11 },
   // Flex-bounded so the wheel's onLayout sizing grows and shrinks with rotation.
   wheelArea: { flex: 1, padding: 12 },

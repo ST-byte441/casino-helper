@@ -397,7 +397,7 @@ const styles = StyleSheet.create({
   scroll: { flex: 1 },
   footer: { borderTopWidth: 1, borderColor: '#2a2a3e', paddingBottom: 4 },
   balanceText: { fontSize: 13, textAlign: 'center', paddingTop: 8, fontWeight: '700' },
-  moneyRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', gap: 12 },
+  moneyRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', gap: 12, paddingHorizontal: 12 },
   sessionText: { fontSize: 13 },
   notice: { color: '#aaa', fontSize: 12, textAlign: 'center', paddingTop: 6, paddingHorizontal: 12 },
   // Clear beside ROLL: ROLL keeps its margins and most of the width.
