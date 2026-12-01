@@ -142,3 +142,23 @@ describe('final review fixes', () => {
     expect(11 * 1.3 + slop.top + slop.bottom).toBeGreaterThanOrEqual(44)
   })
 })
+
+describe('per-game labels', () => {
+  test('roulette counts spins, not hands', () => {
+    withProfile()
+    setSession({ roulette: hand({ wins: 2, losses: 3, pushes: 1, net: -10 }) })
+    const { getByTestId, getByText, queryByText } = render(<SessionNet game="roulette" />)
+    fireEvent.press(getByTestId('session-net'))
+    expect(getByText('Spins: 6')).toBeTruthy()
+    expect(queryByText(/^Hands:/)).toBeNull()
+  })
+
+  test('baccarat calls its pushes ties, as the profile does', () => {
+    withProfile()
+    setSession({ baccarat: hand({ wins: 1, losses: 1, pushes: 2 }) })
+    const { getByTestId, getByText } = render(<SessionNet game="baccarat" />)
+    fireEvent.press(getByTestId('session-net'))
+    expect(getByText('Hands: 4')).toBeTruthy()
+    expect(getByText('Wins / losses / ties: 1 / 1 / 2')).toBeTruthy()
+  })
+})

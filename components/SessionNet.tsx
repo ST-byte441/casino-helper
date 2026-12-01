@@ -36,7 +36,7 @@ export function SessionNet({ game, size = 'regular', hold = false, style, contai
 
   const net = sessionNet(shown.current, game)
   const s = SHEETS[size]
-  const lines = game === 'craps' ? crapsLines(shown.current.craps) : handLines(shown.current[game])
+  const lines = game === 'craps' ? crapsLines(shown.current.craps) : handLines(shown.current[game], game)
   return (
     <>
       <TouchableOpacity testID="session-net" accessibilityRole="button" accessibilityLabel="Session stats"
@@ -53,11 +53,14 @@ export function SessionNet({ game, size = 'regular', hold = false, style, contai
   )
 }
 
-function handLines(r: HandRecord): string[] {
+/** Labels match the profile's stats: a roulette round is a spin, a 0-net baccarat hand is a tie. */
+function handLines(r: HandRecord, game: Exclude<GameId, 'craps'>): string[] {
   const rate = winRate(r)
+  const rounds = game === 'roulette' ? 'Spins' : 'Hands'
+  const draws = game === 'baccarat' ? 'ties' : 'pushes'
   return [
-    `Hands: ${r.wins + r.losses + r.pushes}`,
-    `Wins / losses / pushes: ${r.wins} / ${r.losses} / ${r.pushes}`,
+    `${rounds}: ${r.wins + r.losses + r.pushes}`,
+    `Wins / losses / ${draws}: ${r.wins} / ${r.losses} / ${r.pushes}`,
     `Win rate: ${rate == null ? '—' : `${Math.round(rate * 100)}%`}`,
     `Biggest win: ${formatMoney(r.biggestWin)}`,
     `Net: ${formatSigned(r.net)}`,
