@@ -365,3 +365,21 @@ describe('How to play', () => {
     expect(screen.queryByTestId('how-to-play')).toBeNull()
   })
 })
+
+describe('session stats', () => {
+  beforeEach(() => seedProfile())
+  const sessionText = (s: ReturnType<typeof render>) =>
+    [s.getByTestId('session-net-text').props.children].flat().join('')
+
+  test('the footer shows the session net', () => {
+    useBaccaratStore.getState().newHand()
+    expect(sessionText(render(<BaccaratScreen />))).toBe('Session $0')
+  })
+
+  test('reopening starts a fresh session', () => {
+    const { useSessionStore } = require('../../features/session/store')
+    useSessionStore.getState().addHands('baccarat', [{ result: 'win', delta: 50 }])
+    useBaccaratStore.getState().newHand()
+    expect(sessionText(render(<BaccaratScreen />))).toBe('Session $0')
+  })
+})
