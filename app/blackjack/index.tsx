@@ -5,6 +5,7 @@ import { useRouter } from 'expo-router'
 import { useBlackjackStore, stakeOnTable } from '../../features/blackjack/store'
 import { shownBalanceFor } from '../../lib/bankroll'
 import { useProfileStore } from '../../features/profile/store'
+import { useSessionStore } from '../../features/session/store'
 import { usePreferencesStore } from '../../features/preferences/store'
 import { formatMoney } from '../../features/profile/format'
 import { TableSetup } from '../../features/blackjack/components/TableSetup'
@@ -40,6 +41,9 @@ export default function BlackjackScreen() {
     clearTimeout(fundsTimer.current)
     fundsTimer.current = setTimeout(() => setFundsWarning(false), 2000)
   }
+
+  // Opening the table starts a new session (session stats; lifetime stats live in the profile).
+  useEffect(() => { useSessionStore.getState().reset('blackjack') }, [])
 
   // Leaving the table settles an unfinished hand and starts the next visit fresh.
   useEffect(() => () => {

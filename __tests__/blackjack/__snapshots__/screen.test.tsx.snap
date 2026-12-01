@@ -967,27 +967,113 @@ exports[`phone layout is pinned compact 320x700 playing 1`] = `
   </View>
   <View
     style={
-      {
-        "alignItems": "flex-end",
-        "backgroundColor": "#0a4a24",
-        "padding": 12,
-      }
+      [
+        {
+          "alignItems": "flex-end",
+          "backgroundColor": "#0a4a24",
+          "padding": 12,
+        },
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "justifyContent": "space-between",
+        },
+      ]
     }
   >
-    <Text
-      collapsable={false}
-      maxFontSizeMultiplier={1.3}
-      style={
+    <View
+      accessibilityLabel="Session stats"
+      accessibilityRole="button"
+      accessibilityState={
         {
-          "color": "rgba(170, 170, 170, 1)",
-          "fontSize": 14,
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
         }
       }
-      testID="balance"
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      hitSlop={
+        {
+          "bottom": 15,
+          "left": 10,
+          "right": 10,
+          "top": 15,
+        }
+      }
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "flexShrink": 1,
+          "opacity": 1,
+        }
+      }
+      testID="session-net"
     >
-      Balance: 
-      $975
-    </Text>
+      <Text
+        adjustsFontSizeToFit={true}
+        maxFontSizeMultiplier={1.3}
+        minimumFontScale={0.7}
+        numberOfLines={1}
+        style={
+          [
+            {
+              "fontSize": 13,
+              "fontWeight": "700",
+            },
+            undefined,
+            {
+              "color": "#aaa",
+            },
+          ]
+        }
+        testID="session-net-text"
+      >
+        Session 
+        $0
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "flex-end",
+          "flexShrink": 0,
+          "marginLeft": 8,
+        }
+      }
+    >
+      <Text
+        collapsable={false}
+        maxFontSizeMultiplier={1.3}
+        style={
+          {
+            "color": "rgba(170, 170, 170, 1)",
+            "fontSize": 14,
+          }
+        }
+        testID="balance"
+      >
+        Balance: 
+        $975
+      </Text>
+    </View>
   </View>
 </RNCSafeAreaView>
 `;
@@ -1851,27 +1937,113 @@ exports[`phone layout is pinned phone betting 1`] = `
   </View>
   <View
     style={
-      {
-        "alignItems": "flex-end",
-        "backgroundColor": "#0a4a24",
-        "padding": 12,
-      }
+      [
+        {
+          "alignItems": "flex-end",
+          "backgroundColor": "#0a4a24",
+          "padding": 12,
+        },
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "justifyContent": "space-between",
+        },
+      ]
     }
   >
-    <Text
-      collapsable={false}
-      maxFontSizeMultiplier={1.3}
-      style={
+    <View
+      accessibilityLabel="Session stats"
+      accessibilityRole="button"
+      accessibilityState={
         {
-          "color": "rgba(170, 170, 170, 1)",
-          "fontSize": 14,
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
         }
       }
-      testID="balance"
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      hitSlop={
+        {
+          "bottom": 15,
+          "left": 10,
+          "right": 10,
+          "top": 15,
+        }
+      }
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "flexShrink": 1,
+          "opacity": 1,
+        }
+      }
+      testID="session-net"
     >
-      Balance: 
-      $975
-    </Text>
+      <Text
+        adjustsFontSizeToFit={true}
+        maxFontSizeMultiplier={1.3}
+        minimumFontScale={0.7}
+        numberOfLines={1}
+        style={
+          [
+            {
+              "fontSize": 13,
+              "fontWeight": "700",
+            },
+            undefined,
+            {
+              "color": "#aaa",
+            },
+          ]
+        }
+        testID="session-net-text"
+      >
+        Session 
+        $0
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "flex-end",
+          "flexShrink": 0,
+          "marginLeft": 8,
+        }
+      }
+    >
+      <Text
+        collapsable={false}
+        maxFontSizeMultiplier={1.3}
+        style={
+          {
+            "color": "rgba(170, 170, 170, 1)",
+            "fontSize": 14,
+          }
+        }
+        testID="balance"
+      >
+        Balance: 
+        $975
+      </Text>
+    </View>
   </View>
 </RNCSafeAreaView>
 `;
@@ -2573,27 +2745,113 @@ exports[`phone layout is pinned phone dealer phase 1`] = `
   </RCTScrollView>
   <View
     style={
-      {
-        "alignItems": "flex-end",
-        "backgroundColor": "#0a4a24",
-        "padding": 12,
-      }
+      [
+        {
+          "alignItems": "flex-end",
+          "backgroundColor": "#0a4a24",
+          "padding": 12,
+        },
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "justifyContent": "space-between",
+        },
+      ]
     }
   >
-    <Text
-      collapsable={false}
-      maxFontSizeMultiplier={1.3}
-      style={
+    <View
+      accessibilityLabel="Session stats"
+      accessibilityRole="button"
+      accessibilityState={
         {
-          "color": "rgba(170, 170, 170, 1)",
-          "fontSize": 14,
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
         }
       }
-      testID="balance"
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      hitSlop={
+        {
+          "bottom": 15,
+          "left": 10,
+          "right": 10,
+          "top": 15,
+        }
+      }
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "flexShrink": 1,
+          "opacity": 1,
+        }
+      }
+      testID="session-net"
     >
-      Balance: 
-      $975
-    </Text>
+      <Text
+        adjustsFontSizeToFit={true}
+        maxFontSizeMultiplier={1.3}
+        minimumFontScale={0.7}
+        numberOfLines={1}
+        style={
+          [
+            {
+              "fontSize": 13,
+              "fontWeight": "700",
+            },
+            undefined,
+            {
+              "color": "#aaa",
+            },
+          ]
+        }
+        testID="session-net-text"
+      >
+        Session 
+        $0
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "flex-end",
+          "flexShrink": 0,
+          "marginLeft": 8,
+        }
+      }
+    >
+      <Text
+        collapsable={false}
+        maxFontSizeMultiplier={1.3}
+        style={
+          {
+            "color": "rgba(170, 170, 170, 1)",
+            "fontSize": 14,
+          }
+        }
+        testID="balance"
+      >
+        Balance: 
+        $975
+      </Text>
+    </View>
   </View>
 </RNCSafeAreaView>
 `;
@@ -3565,27 +3823,113 @@ exports[`phone layout is pinned phone playing 1`] = `
   </View>
   <View
     style={
-      {
-        "alignItems": "flex-end",
-        "backgroundColor": "#0a4a24",
-        "padding": 12,
-      }
+      [
+        {
+          "alignItems": "flex-end",
+          "backgroundColor": "#0a4a24",
+          "padding": 12,
+        },
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "justifyContent": "space-between",
+        },
+      ]
     }
   >
-    <Text
-      collapsable={false}
-      maxFontSizeMultiplier={1.3}
-      style={
+    <View
+      accessibilityLabel="Session stats"
+      accessibilityRole="button"
+      accessibilityState={
         {
-          "color": "rgba(170, 170, 170, 1)",
-          "fontSize": 14,
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
         }
       }
-      testID="balance"
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      hitSlop={
+        {
+          "bottom": 15,
+          "left": 10,
+          "right": 10,
+          "top": 15,
+        }
+      }
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "flexShrink": 1,
+          "opacity": 1,
+        }
+      }
+      testID="session-net"
     >
-      Balance: 
-      $975
-    </Text>
+      <Text
+        adjustsFontSizeToFit={true}
+        maxFontSizeMultiplier={1.3}
+        minimumFontScale={0.7}
+        numberOfLines={1}
+        style={
+          [
+            {
+              "fontSize": 13,
+              "fontWeight": "700",
+            },
+            undefined,
+            {
+              "color": "#aaa",
+            },
+          ]
+        }
+        testID="session-net-text"
+      >
+        Session 
+        $0
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "flex-end",
+          "flexShrink": 0,
+          "marginLeft": 8,
+        }
+      }
+    >
+      <Text
+        collapsable={false}
+        maxFontSizeMultiplier={1.3}
+        style={
+          {
+            "color": "rgba(170, 170, 170, 1)",
+            "fontSize": 14,
+          }
+        }
+        testID="balance"
+      >
+        Balance: 
+        $975
+      </Text>
+    </View>
   </View>
 </RNCSafeAreaView>
 `;
@@ -4997,27 +5341,113 @@ exports[`phone layout is pinned phone playing split 1`] = `
   </View>
   <View
     style={
-      {
-        "alignItems": "flex-end",
-        "backgroundColor": "#0a4a24",
-        "padding": 12,
-      }
+      [
+        {
+          "alignItems": "flex-end",
+          "backgroundColor": "#0a4a24",
+          "padding": 12,
+        },
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "justifyContent": "space-between",
+        },
+      ]
     }
   >
-    <Text
-      collapsable={false}
-      maxFontSizeMultiplier={1.3}
-      style={
+    <View
+      accessibilityLabel="Session stats"
+      accessibilityRole="button"
+      accessibilityState={
         {
-          "color": "rgba(170, 170, 170, 1)",
-          "fontSize": 14,
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
         }
       }
-      testID="balance"
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      hitSlop={
+        {
+          "bottom": 15,
+          "left": 10,
+          "right": 10,
+          "top": 15,
+        }
+      }
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "flexShrink": 1,
+          "opacity": 1,
+        }
+      }
+      testID="session-net"
     >
-      Balance: 
-      $925
-    </Text>
+      <Text
+        adjustsFontSizeToFit={true}
+        maxFontSizeMultiplier={1.3}
+        minimumFontScale={0.7}
+        numberOfLines={1}
+        style={
+          [
+            {
+              "fontSize": 13,
+              "fontWeight": "700",
+            },
+            undefined,
+            {
+              "color": "#aaa",
+            },
+          ]
+        }
+        testID="session-net-text"
+      >
+        Session 
+        $0
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "flex-end",
+          "flexShrink": 0,
+          "marginLeft": 8,
+        }
+      }
+    >
+      <Text
+        collapsable={false}
+        maxFontSizeMultiplier={1.3}
+        style={
+          {
+            "color": "rgba(170, 170, 170, 1)",
+            "fontSize": 14,
+          }
+        }
+        testID="balance"
+      >
+        Balance: 
+        $925
+      </Text>
+    </View>
   </View>
 </RNCSafeAreaView>
 `;
@@ -5796,27 +6226,113 @@ exports[`phone layout is pinned phone result 1`] = `
   </View>
   <View
     style={
-      {
-        "alignItems": "flex-end",
-        "backgroundColor": "#0a4a24",
-        "padding": 12,
-      }
+      [
+        {
+          "alignItems": "flex-end",
+          "backgroundColor": "#0a4a24",
+          "padding": 12,
+        },
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "justifyContent": "space-between",
+        },
+      ]
     }
   >
-    <Text
-      collapsable={false}
-      maxFontSizeMultiplier={1.3}
-      style={
+    <View
+      accessibilityLabel="Session stats"
+      accessibilityRole="button"
+      accessibilityState={
         {
-          "color": "rgba(170, 170, 170, 1)",
-          "fontSize": 14,
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
         }
       }
-      testID="balance"
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      hitSlop={
+        {
+          "bottom": 15,
+          "left": 10,
+          "right": 10,
+          "top": 15,
+        }
+      }
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "flexShrink": 1,
+          "opacity": 1,
+        }
+      }
+      testID="session-net"
     >
-      Balance: 
-      $1,000
-    </Text>
+      <Text
+        adjustsFontSizeToFit={true}
+        maxFontSizeMultiplier={1.3}
+        minimumFontScale={0.7}
+        numberOfLines={1}
+        style={
+          [
+            {
+              "fontSize": 13,
+              "fontWeight": "700",
+            },
+            undefined,
+            {
+              "color": "#aaa",
+            },
+          ]
+        }
+        testID="session-net-text"
+      >
+        Session 
+        $0
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "flex-end",
+          "flexShrink": 0,
+          "marginLeft": 8,
+        }
+      }
+    >
+      <Text
+        collapsable={false}
+        maxFontSizeMultiplier={1.3}
+        style={
+          {
+            "color": "rgba(170, 170, 170, 1)",
+            "fontSize": 14,
+          }
+        }
+        testID="balance"
+      >
+        Balance: 
+        $1,000
+      </Text>
+    </View>
   </View>
 </RNCSafeAreaView>
 `;

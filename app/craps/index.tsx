@@ -7,6 +7,7 @@ import { TableSetup } from '../../features/craps/components/TableSetup'
 import { CrapsListView } from '../../features/craps/components/list/CrapsListView'
 import { CrapsTable } from '../../features/craps/components/table/CrapsTable'
 import { useOrientationStore } from '../../lib/orientation'
+import { useSessionStore } from '../../features/session/store'
 import { useScreenClass } from '../../lib/useScreenClass'
 import { Orientation, SizeClass } from '../../lib/screenClass'
 
@@ -28,6 +29,9 @@ export default function CrapsScreen() {
   useEffect(() => {
     if (setupDone) useOrientationStore.getState().setRotationRequested(true)
   }, [setupDone])
+
+  // Opening the screen starts a new session (setup and switching list/table views stay in it).
+  useEffect(() => { useSessionStore.getState().reset('craps') }, [])
 
   // Leaving withdraws the rotation request and starts the next visit at setup.
   useEffect(() => () => {

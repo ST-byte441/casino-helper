@@ -1,6 +1,7 @@
 import { View, TouchableOpacity, StyleSheet } from 'react-native'
 import { Text } from '../../../../components/Text'
 import { FlashingBalance } from '../../../../components/FlashingBalance'
+import { SessionNet } from '../../../../components/SessionNet'
 import { sizedStyles, TableSize } from '../../../../lib/tableSize'
 import { formatMoney } from '../../../profile/format'
 
@@ -30,6 +31,7 @@ export function Footer({ size, variant = 'bar', showFundsWarning, minBet, balanc
       <FlashingBalance testID="balance" value={value} color={negative ? NEGATIVE : BALANCE} style={s.balance}>
         Balance: {balanceText}
       </FlashingBalance>
+      <SessionNet game="baccarat" size={size} />
     </View>
   )
   // Same elements as the original footer: Next Hand is never disabled; DEAL dims below the table minimum.

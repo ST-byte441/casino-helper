@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react'
 import { View, ScrollView, StyleSheet, TouchableOpacity, useWindowDimensions } from 'react-native'
 import { Text } from '../../../../components/Text'
 import { BackButton } from '../../../../components/BackButton'
+import { SessionNet } from '../../../../components/SessionNet'
 import { FlashingBalance } from '../../../../components/FlashingBalance'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useRouter } from 'expo-router'
@@ -352,10 +353,14 @@ export function CrapsListView() {
         {showFundsWarning && <Text style={styles.fundsWarning}>Insufficient funds</Text>}
         {/* The store's reason line (e.g. what Clear left up); only shown when there is one. */}
         {notice && !showFundsWarning && <Text testID="craps-list-notice" style={styles.notice}>{notice}</Text>}
-        <FlashingBalance testID="craps-balance" value={shown} color={shown != null && shown < 0 ? '#ff5555' : '#aaa'}
-          style={styles.balanceText}>
-          Balance: {balance}
-        </FlashingBalance>
+        {/* Balance and this session's net side by side; the net is held while the dice roll. */}
+        <View style={styles.moneyRow}>
+          <FlashingBalance testID="craps-balance" value={shown} color={shown != null && shown < 0 ? '#ff5555' : '#aaa'}
+            style={styles.balanceText}>
+            Balance: {balance}
+          </FlashingBalance>
+          <SessionNet game="craps" hold={rolling !== null} style={styles.sessionText} />
+        </View>
         <View style={styles.actions}>
           <TouchableOpacity testID="craps-clear" disabled={clearOff} style={[styles.clear, clearOff ? styles.clearOff : styles.clearOn]}
             onPress={() => useCrapsStore.getState().clearTable()}>
@@ -392,6 +397,8 @@ const styles = StyleSheet.create({
   scroll: { flex: 1 },
   footer: { borderTopWidth: 1, borderColor: '#2a2a3e', paddingBottom: 4 },
   balanceText: { fontSize: 13, textAlign: 'center', paddingTop: 8, fontWeight: '700' },
+  moneyRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', gap: 12, paddingHorizontal: 12 },
+  sessionText: { fontSize: 13 },
   notice: { color: '#aaa', fontSize: 12, textAlign: 'center', paddingTop: 6, paddingHorizontal: 12 },
   // Clear beside ROLL: ROLL keeps its margins and most of the width.
   actions: { flexDirection: 'row', alignItems: 'stretch', paddingLeft: 16 },

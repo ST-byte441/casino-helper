@@ -1,6 +1,7 @@
 import { View, StyleSheet } from 'react-native'
 import { Text } from '../../../../components/Text'
 import { FlashingBalance } from '../../../../components/FlashingBalance'
+import { SessionNet } from '../../../../components/SessionNet'
 import { sizedStyles, TableSize } from '../../../../lib/tableSize'
 
 type Props = {
@@ -16,12 +17,29 @@ type Props = {
 
 export function BalanceFooter({ size, balanceText, value, negative, showFundsWarning, variant = 'bar' }: Props) {
   const s = SHEETS[size]
+  const balance = (
+    <FlashingBalance testID="balance" value={value} color={negative ? NEGATIVE : BALANCE} style={s.footerText}>
+      Balance: {balanceText}
+    </FlashingBalance>
+  )
+  if (variant === 'panel') {
+    // Stacked at the bottom of the side panel: warning, session net, balance.
+    return (
+      <View style={[s.footer, panelStyles.footer]}>
+        {showFundsWarning && <Text style={s.fundsWarning}>Insufficient funds</Text>}
+        <SessionNet game="blackjack" size={size} />
+        {balance}
+      </View>
+    )
+  }
+  // Bar: session net on the left, the warning and balance on the right.
   return (
-    <View style={variant === 'panel' ? [s.footer, panelStyles.footer] : s.footer}>
-      {showFundsWarning && <Text style={s.fundsWarning}>Insufficient funds</Text>}
-      <FlashingBalance testID="balance" value={value} color={negative ? NEGATIVE : BALANCE} style={s.footerText}>
-        Balance: {balanceText}
-      </FlashingBalance>
+    <View style={[s.footer, barStyles.footer]}>
+      <SessionNet game="blackjack" size={size} />
+      <View style={barStyles.right}>
+        {showFundsWarning && <Text style={s.fundsWarning}>Insufficient funds</Text>}
+        {balance}
+      </View>
     </View>
   )
 }
@@ -39,6 +57,11 @@ const SHEETS = sizedStyles(base, {
   footer: { padding: 16 },
   footerText: { fontSize: 18 },
   fundsWarning: { fontSize: 16, marginBottom: 4 },
+})
+
+const barStyles = StyleSheet.create({
+  footer: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  right: { alignItems: 'flex-end', flexShrink: 0, marginLeft: 8 },
 })
 
 // The panel already has the header's background; push the balance to the panel's bottom edge.

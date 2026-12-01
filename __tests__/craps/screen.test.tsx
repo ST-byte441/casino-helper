@@ -370,3 +370,35 @@ describe('rotation', () => {
     expect(useCrapsStore.getState().point).toBe(before.point)
   })
 })
+
+describe('session stats', () => {
+  const { fireEvent, act: rtlAct } = require('@testing-library/react-native')
+  const { ROLL_ANIM_MS } = require('../../features/craps/components/RollOverlay')
+  const { useSessionStore } = require('../../features/session/store')
+  const sessionText = (u: any) => [u.getByTestId('session-net-text').props.children].flat().join('')
+  afterEach(() => jest.restoreAllMocks())
+
+  test('the list footer shows the session net', () => {
+    seedTable({ bets: [] })
+    expect(sessionText(render(<CrapsScreen />))).toBe('Session $0')
+  })
+
+  test('reopening starts a fresh session', () => {
+    useSessionStore.getState().addCrapsRoll({ delta: 50, hadBets: true, shooterRolls: 1 })
+    seedTable({ bets: [] })
+    expect(sessionText(render(<CrapsScreen />))).toBe('Session $0')
+  })
+
+  test('the list holds the session net while the dice roll', () => {
+    // A natural: the $5 Pass is paid (+$5).
+    seedTable({ bets: [bet('pass', 5), bet('place', 6, { number: 6, working: false })] })
+    useCrapsStore.setState({ dice: [2, 3] })
+    jest.spyOn(Math, 'random').mockReturnValueOnce(2.5 / 6).mockReturnValueOnce(3.5 / 6)
+    const utils = render(<CrapsScreen />)
+    fireEvent.press(utils.getByText('ROLL'))
+    expect(useSessionStore.getState().stats.craps.net).toBe(5)
+    expect(sessionText(utils)).toBe('Session $0')
+    rtlAct(() => { jest.advanceTimersByTime(ROLL_ANIM_MS + 100) })
+    expect(sessionText(utils)).toBe('Session +$5')
+  })
+})

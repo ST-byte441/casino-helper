@@ -7,6 +7,7 @@ import { useRouter } from 'expo-router'
 import { useBaccaratStore, stakeOnTable } from '../../features/baccarat/store'
 import { shownBalanceFor } from '../../lib/bankroll'
 import { useProfileStore } from '../../features/profile/store'
+import { useSessionStore } from '../../features/session/store'
 import { formatMoney } from '../../features/profile/format'
 import { usePreferencesStore } from '../../features/preferences/store'
 import { BetPanel } from '../../features/baccarat/components/BetPanel'
@@ -43,6 +44,9 @@ export default function BaccaratScreen() {
   const [sideChip, setSideChip] = useState<number>(BACCARAT_SIDE_CHIPS[1])
   const fundsTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const tableRef = useRef<React.ComponentRef<typeof LegacyScrollView>>(null)
+
+  // Opening the table starts a new session (session stats; lifetime stats live in the profile).
+  useEffect(() => { useSessionStore.getState().reset('baccarat') }, [])
 
   // Leaving the table settles an unfinished hand and starts the next visit fresh.
   useEffect(() => () => {

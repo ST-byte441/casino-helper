@@ -5,6 +5,7 @@ import { Profile, BankrollMode, ProfilePicture, SettledHand, SettledRoll, GameId
 import { emptyStats, applyHands, applyCrapsRoll } from './stats'
 import { migrateProfileState } from './migrate'
 import { deleteUploadedPicture } from './pictures'
+import { useSessionStore } from '../session/store'
 
 type ProfileStore = {
   profiles: Profile[]
@@ -46,6 +47,7 @@ export const useProfileStore = create<ProfileStore>()(
         const { profiles, activeProfileId } = get()
         if (!profiles.some(p => p.id === activeProfileId)) return
         const total = hands.reduce((sum, h) => sum + h.delta, 0)
+        useSessionStore.getState().addHands(game, hands)
         set({
           profiles: profiles.map(p =>
             p.id === activeProfileId
@@ -62,6 +64,7 @@ export const useProfileStore = create<ProfileStore>()(
       recordCrapsRoll: (roll) => {
         const { profiles, activeProfileId } = get()
         if (!profiles.some(p => p.id === activeProfileId)) return
+        useSessionStore.getState().addCrapsRoll(roll)
         set({
           profiles: profiles.map(p =>
             p.id === activeProfileId
