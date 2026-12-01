@@ -740,3 +740,25 @@ describe('Clear', () => {
     expect(store().bets).toEqual([])
   })
 })
+
+describe('Session stats', () => {
+  const sessionText = (u: any) => [u.getByTestId('session-net-text').props.children].flat().join('')
+  // CrapsTable is mounted without the screen, so nothing resets the session for it.
+  beforeEach(() => require('../../features/session/store').useSessionStore.getState().reset('craps'))
+  afterEach(() => { jest.useRealTimers(); jest.restoreAllMocks() })
+
+  test('the header shows the session net', async () => {
+    expect(sessionText(await mount())).toBe('Session $0')
+  })
+
+  test('the header holds the session net while the dice roll', async () => {
+    seed({ bets: [bet('pass', 5), bet('place', 6, { number: 6, working: false })] })
+    const utils = await mount({ onRoll: () => store().roll() })
+    jest.useFakeTimers()
+    jest.spyOn(Math, 'random').mockReturnValueOnce(2.5 / 6).mockReturnValueOnce(3.5 / 6)
+    fireEvent.press(utils.getByText('ROLL'))
+    expect(sessionText(utils)).toBe('Session $0')
+    act(() => { jest.advanceTimersByTime(ROLL_ANIM_MS + 100) })
+    expect(sessionText(utils)).toBe('Session +$5')
+  })
+})

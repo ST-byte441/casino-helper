@@ -30,6 +30,7 @@ import { RollOverlay } from '../RollOverlay'
 import { AssistInfo } from '../AssistInfo'
 import { InfoButton } from '../../../../components/InfoSheet'
 import { FlashingBalance } from '../../../../components/FlashingBalance'
+import { SessionNet } from '../../../../components/SessionNet'
 import { shownBalance } from '../../bankroll'
 import { payoutCheck, payoutHint } from '../../assist'
 
@@ -363,6 +364,8 @@ export function CrapsTable({ size, orientation = 'landscape', onRoll, onStackMen
         <TouchableOpacity onPress={toggleAssist} hitSlop={8}>
           <Text style={[styles.assist, assistEnabled && styles.assistOn]}>Assist {assistEnabled ? '●' : '○'}</Text>
         </TouchableOpacity>
+        {/* Beside the balance: the 28dp header has no room for a second line. Held while the dice roll. */}
+        <SessionNet game="craps" size={size} hold={rolling !== null} style={styles.session} />
         <FlashingBalance testID="craps-balance" value={balanceValue} color={isNegative ? NEGATIVE : BALANCE}
           style={styles.balance}>{balance}</FlashingBalance>
       </View>
@@ -416,6 +419,7 @@ function makeSheets(c: Record<TableSize, TableChrome>) {
     assistOn: { color: '#FFD700' },
     dimmed: { opacity: 0.4 },
     balance: { fontWeight: '700', fontSize: 13 },
+    session: { fontSize: 11 },
     body: { flex: 1, flexDirection: 'row' },
     boardFrame: { flex: 1, margin: c.regular.margin },
     // Large portrait: full width, landscape-shaped (tableFeltSize gives the same felt).
@@ -451,6 +455,7 @@ function makeSheets(c: Record<TableSize, TableChrome>) {
     assist: { fontSize: 15 },
     info: { fontSize: 19 },
     balance: { fontSize: 16 },
+    session: { fontSize: 13 },
     trayWrap: { width: c.large.trayW },
     tray: { width: c.large.trayW },
     clear: { minHeight: 44, width: c.large.trayW - 12, paddingHorizontal: 12 },

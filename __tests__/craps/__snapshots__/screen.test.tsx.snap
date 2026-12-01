@@ -1318,23 +1318,101 @@ exports[`phone portrait list (must not change) come-out, no bets 1`] = `
         }
       }
     >
-      <Text
-        collapsable={false}
-        maxFontSizeMultiplier={1.3}
+      <View
         style={
           {
-            "color": "rgba(170, 170, 170, 1)",
-            "fontSize": 13,
-            "fontWeight": "700",
-            "paddingTop": 8,
-            "textAlign": "center",
+            "alignItems": "flex-end",
+            "flexDirection": "row",
+            "gap": 12,
+            "justifyContent": "center",
           }
         }
-        testID="craps-balance"
       >
-        Balance: 
-        $1,000
-      </Text>
+        <Text
+          collapsable={false}
+          maxFontSizeMultiplier={1.3}
+          style={
+            {
+              "color": "rgba(170, 170, 170, 1)",
+              "fontSize": 13,
+              "fontWeight": "700",
+              "paddingTop": 8,
+              "textAlign": "center",
+            }
+          }
+          testID="craps-balance"
+        >
+          Balance: 
+          $1,000
+        </Text>
+        <View
+          accessibilityLabel="Session stats"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          hitSlop={
+            {
+              "bottom": 14,
+              "left": 10,
+              "right": 10,
+              "top": 14,
+            }
+          }
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "opacity": 1,
+            }
+          }
+          testID="session-net"
+        >
+          <Text
+            maxFontSizeMultiplier={1.3}
+            style={
+              [
+                {
+                  "fontSize": 13,
+                  "fontWeight": "700",
+                },
+                {
+                  "fontSize": 13,
+                },
+                {
+                  "color": "#aaa",
+                },
+              ]
+            }
+            testID="session-net-text"
+          >
+            Session 
+            $0
+          </Text>
+        </View>
+      </View>
       <View
         style={
           {
@@ -2704,23 +2782,101 @@ exports[`phone portrait list (must not change) crapless table 1`] = `
         }
       }
     >
-      <Text
-        collapsable={false}
-        maxFontSizeMultiplier={1.3}
+      <View
         style={
           {
-            "color": "rgba(170, 170, 170, 1)",
-            "fontSize": 13,
-            "fontWeight": "700",
-            "paddingTop": 8,
-            "textAlign": "center",
+            "alignItems": "flex-end",
+            "flexDirection": "row",
+            "gap": 12,
+            "justifyContent": "center",
           }
         }
-        testID="craps-balance"
       >
-        Balance: 
-        $1,000
-      </Text>
+        <Text
+          collapsable={false}
+          maxFontSizeMultiplier={1.3}
+          style={
+            {
+              "color": "rgba(170, 170, 170, 1)",
+              "fontSize": 13,
+              "fontWeight": "700",
+              "paddingTop": 8,
+              "textAlign": "center",
+            }
+          }
+          testID="craps-balance"
+        >
+          Balance: 
+          $1,000
+        </Text>
+        <View
+          accessibilityLabel="Session stats"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          hitSlop={
+            {
+              "bottom": 14,
+              "left": 10,
+              "right": 10,
+              "top": 14,
+            }
+          }
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "opacity": 1,
+            }
+          }
+          testID="session-net"
+        >
+          <Text
+            maxFontSizeMultiplier={1.3}
+            style={
+              [
+                {
+                  "fontSize": 13,
+                  "fontWeight": "700",
+                },
+                {
+                  "fontSize": 13,
+                },
+                {
+                  "color": "#aaa",
+                },
+              ]
+            }
+            testID="session-net-text"
+          >
+            Session 
+            $0
+          </Text>
+        </View>
+      </View>
       <View
         style={
           {
@@ -3868,23 +4024,101 @@ exports[`phone portrait list (must not change) easy table 1`] = `
         }
       }
     >
-      <Text
-        collapsable={false}
-        maxFontSizeMultiplier={1.3}
+      <View
         style={
           {
-            "color": "rgba(170, 170, 170, 1)",
-            "fontSize": 13,
-            "fontWeight": "700",
-            "paddingTop": 8,
-            "textAlign": "center",
+            "alignItems": "flex-end",
+            "flexDirection": "row",
+            "gap": 12,
+            "justifyContent": "center",
           }
         }
-        testID="craps-balance"
       >
-        Balance: 
-        $1,000
-      </Text>
+        <Text
+          collapsable={false}
+          maxFontSizeMultiplier={1.3}
+          style={
+            {
+              "color": "rgba(170, 170, 170, 1)",
+              "fontSize": 13,
+              "fontWeight": "700",
+              "paddingTop": 8,
+              "textAlign": "center",
+            }
+          }
+          testID="craps-balance"
+        >
+          Balance: 
+          $1,000
+        </Text>
+        <View
+          accessibilityLabel="Session stats"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          hitSlop={
+            {
+              "bottom": 14,
+              "left": 10,
+              "right": 10,
+              "top": 14,
+            }
+          }
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "opacity": 1,
+            }
+          }
+          testID="session-net"
+        >
+          <Text
+            maxFontSizeMultiplier={1.3}
+            style={
+              [
+                {
+                  "fontSize": 13,
+                  "fontWeight": "700",
+                },
+                {
+                  "fontSize": 13,
+                },
+                {
+                  "color": "#aaa",
+                },
+              ]
+            }
+            testID="session-net-text"
+          >
+            Session 
+            $0
+          </Text>
+        </View>
+      </View>
       <View
         style={
           {
@@ -5662,23 +5896,101 @@ exports[`phone portrait list (must not change) point 6 with pass + odds, place 8
         }
       }
     >
-      <Text
-        collapsable={false}
-        maxFontSizeMultiplier={1.3}
+      <View
         style={
           {
-            "color": "rgba(170, 170, 170, 1)",
-            "fontSize": 13,
-            "fontWeight": "700",
-            "paddingTop": 8,
-            "textAlign": "center",
+            "alignItems": "flex-end",
+            "flexDirection": "row",
+            "gap": 12,
+            "justifyContent": "center",
           }
         }
-        testID="craps-balance"
       >
-        Balance: 
-        $953
-      </Text>
+        <Text
+          collapsable={false}
+          maxFontSizeMultiplier={1.3}
+          style={
+            {
+              "color": "rgba(170, 170, 170, 1)",
+              "fontSize": 13,
+              "fontWeight": "700",
+              "paddingTop": 8,
+              "textAlign": "center",
+            }
+          }
+          testID="craps-balance"
+        >
+          Balance: 
+          $953
+        </Text>
+        <View
+          accessibilityLabel="Session stats"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          hitSlop={
+            {
+              "bottom": 14,
+              "left": 10,
+              "right": 10,
+              "top": 14,
+            }
+          }
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "opacity": 1,
+            }
+          }
+          testID="session-net"
+        >
+          <Text
+            maxFontSizeMultiplier={1.3}
+            style={
+              [
+                {
+                  "fontSize": 13,
+                  "fontWeight": "700",
+                },
+                {
+                  "fontSize": 13,
+                },
+                {
+                  "color": "#aaa",
+                },
+              ]
+            }
+            testID="session-net-text"
+          >
+            Session 
+            $0
+          </Text>
+        </View>
+      </View>
       <View
         style={
           {
